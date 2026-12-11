@@ -193,7 +193,7 @@
       <span class="text-2xl sm:text-3xl">🐹</span>
       <div>
         <h1 class="text-lg sm:text-2xl font-bold text-amber-800 leading-tight tracking-wide">Vocabulary Whack-a-Mole</h1>
-        <p id="bankStatusSubtitle" class="text-xs font-bold text-emerald-700">Built-in Gloria English 1 & 2 • 560 words</p>
+        <p id="bankStatusSubtitle" class="text-xs font-bold text-emerald-700">Built-in Word Bank</p>
       </div>
     </div>
 
@@ -241,24 +241,10 @@
             </select>
           </div>
 
-          <div>
-            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">2. Word List Filter</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="filterAllWords" onclick="setWordTypeFilter('all')"
-                class="py-2.5 px-3 rounded-2xl font-bold text-sm border-2 transition-all bg-amber-400 border-amber-600 text-amber-950 shadow-sm">
-                All Words
-              </button>
-              <button type="button" id="filterRequiredWords" onclick="setWordTypeFilter('required')"
-                class="py-2.5 px-3 rounded-2xl font-bold text-sm border-2 transition-all bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100">
-                Required Only (*)
-              </button>
-            </div>
-          </div>
-
           <!-- Duration & Speed -->
           <div class="grid grid-cols-2 gap-3 pt-1">
             <div>
-              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">3. Timer</label>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">2. Timer</label>
               <select id="durationSelect"
                 class="w-full bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-2xl px-3.5 py-2.5 font-bold text-slate-700 outline-none">
                 <option value="30">30 Seconds</option>
@@ -269,7 +255,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">4. Mole Speed</label>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">3. Mole Speed</label>
               <select id="speedSelect"
                 class="w-full bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-2xl px-3.5 py-2.5 font-bold text-slate-700 outline-none">
                 <option value="easy">Easy (Slow • 6 Holes)</option>
@@ -284,7 +270,7 @@
         <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-extrabold uppercase tracking-wider text-slate-500">5. Lesson Scope</label>
+              <label class="text-xs font-extrabold uppercase tracking-wider text-slate-500">4. Lesson Scope</label>
               <div class="flex gap-1.5">
                 <button type="button" onclick="selectAllLessons(true)"
                   class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg">
@@ -460,7 +446,7 @@
           <span class="text-2xl">📚</span>
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">Built-in Word Bank Manager</h2>
-            <p class="text-xs font-bold text-emerald-700" id="modalWordCountHeader">Total: 560 words</p>
+            <p class="text-xs font-bold text-emerald-700" id="modalWordCountHeader">Total: 0 words</p>
           </div>
         </div>
         <button onclick="closeWordBankModal()" class="text-slate-500 hover:text-slate-800 font-bold text-2xl leading-none px-2">&times;</button>
@@ -507,10 +493,6 @@
             <input id="inputChinese" type="text" placeholder="Chinese meaning *"
               class="col-span-1 sm:col-span-2 bg-white border border-amber-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 outline-none focus:border-amber-500" />
             <div class="col-span-2 sm:col-span-1 flex items-center gap-1.5">
-              <label class="flex items-center gap-1 text-xs font-bold text-slate-700 cursor-pointer bg-white border border-amber-300 rounded-xl px-2 py-2">
-                <input id="inputRequired" type="checkbox" checked class="accent-amber-500" />
-                <span>Req(*)</span>
-              </label>
               <button type="button" onclick="saveWordForm()" id="btnSaveWord"
                 class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-3 rounded-xl shadow-sm">
                 Save
@@ -538,7 +520,6 @@
                   <th class="py-2 px-3">Book / Lesson</th>
                   <th class="py-2 px-3">English</th>
                   <th class="py-2 px-3">Chinese</th>
-                  <th class="py-2 px-2 text-center">Req</th>
                   <th class="py-2 px-3 text-right">Actions</th>
                 </tr>
               </thead>
@@ -556,7 +537,7 @@
           <p class="font-bold text-sky-900">How to add many words at once:</p>
           <p>Copy rows directly from Excel or Google Sheets (or type one word per line) using this format:</p>
           <code class="block bg-white px-2.5 py-1.5 rounded-lg border border-sky-200 text-xs text-slate-800 mt-1">
-            Book &nbsp;|&nbsp; Lesson &nbsp;|&nbsp; English &nbsp;|&nbsp; Chinese &nbsp;|&nbsp; Required (Yes/No)
+            Book &nbsp;|&nbsp; Lesson &nbsp;|&nbsp; English &nbsp;|&nbsp; Chinese
           </code>
           <p class="text-xs text-slate-500 pt-1">Tip: You can also paste just 2 columns (<strong>English</strong> and <strong>Chinese</strong>), and we will assign them to the default Book & Lesson below!</p>
         </div>
@@ -627,7 +608,7 @@
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
         <button type="button" onclick="resetToDefaultBank()"
           class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-3.5 py-2 rounded-xl border border-rose-200">
-          Reset to Default 560 Words
+          Reset to Built-in Word Bank
         </button>
         <button type="button" onclick="closeWordBankModal()"
           class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-6 py-2 rounded-xl">
@@ -644,97 +625,321 @@
 
   <script>
     // =========================================================================
-    // 1. BUILT-IN VOCABULARY DATABASE (Gloria English 1 & 2 Complete 560 Words)
+    // 1. BUILT-IN VOCABULARY DATABASE
+    //    Gloria English 1 & 2 + LLL 1 & 2  (資料來源:雲端硬碟「單字打地鼠－專用單字庫」)
+    //    格式: [書名, 課次, 主題, [[英文, 中文], ...]]
     // =========================================================================
     const RAW_BUILTIN_DATA = [
-      // --- GLORIA ENGLISH 1 (Lessons 1 - 28) ---
-      ["Gloria English 1","Lesson 1","Greetings","good|好的|1,bad|壞的|1,great|很棒的|0,thank you|謝謝你|0,fine|很好的|1,you|你|0,I|我|0,mood|心情|1,happy|快樂的|1,sad|傷心的|1"],
-      ["Gloria English 1","Lesson 2","What's your name?","Mr.|先生|0,meet|認識|1,hello|哈囉|0,my|我的|1,your|你的|0,goodbye|再見|0,first name|名字|1,last name|姓氏|1,full name|全名|0,spell|拼寫|1"],
-      ["Gloria English 1","Lesson 3","Give me your book, please.","book|書|1,pencil|鉛筆|0,eraser|橡皮擦|0,ruler|尺|0,give|給|0,please|請|0,stand up|站立|1,sit down|坐下|1,bring|帶來|1,school|學校|0"],
-      ["Gloria English 1","Lesson 4","Do you remember?","pen|原子筆|1,pencil case|鉛筆盒|0,schoolbag|書包|0,how|如何|1,bus|公車|1,take out|拿出來|0,put away|收起來|0,pick up|撿起|0,put down|放下|0,me|我|1"],
-      ["Gloria English 1","Lesson 5","My Family","father|爸爸|0,mother|媽媽|0,sister|姊姊；妹妹|1,brother|哥哥；弟弟|1,grandfather|祖父；外公|0,grandmother|祖母；外婆|0,tall|高的|1,short|矮的|1,little|小的|0,house|房子|0"],
-      ["Gloria English 1","Lesson 6","What is it?","ball|球|1,doll|洋娃娃|1,robot|機器人|0,squirt gun|水槍|0,cool|酷的|1,very|非常|1,pretty|漂亮的|0,favorite|喜愛的|0,toy|玩具|1,move|移動|0"],
-      ["Gloria English 1","Lesson 7","Can you count?","one|一|0,two|二|0,three|三|1,four|四|0,five|五|1,six|六|1,seven|七|0,eight|八|0,nine|九|1,ten|十|1"],
-      ["Gloria English 1","Lesson 8","Do you remember?","who|誰|0,what|什麼|0,like|像...|1,have|有|0,can|能；可以|0,count|算數|1,lucky|幸運的|1,number|數字|1,mommy|媽媽|1,daddy|爸爸|1"],
-      ["Gloria English 1","Lesson 9","What time is it?","time|時間|1,late|遲到的|1,get up|起床|1,go to bed|上床睡覺|1,o'clock|...點鐘|0,no|不|1,dinner|晚餐|0,hat|帽子|0,hit|打；擊中|0,wolf|狼|0"],
-      ["Gloria English 1","Lesson 10","How's the weather?","sunny|晴朗的|1,cloudy|多雲的|1,rainy|下雨的|1,go hiking|登山健行|0,weather|天氣|0,need|需要|1,let's|讓我們|0,umbrella|雨傘|0,raincoat|雨衣|1,rain boots|雨靴|1"],
-      ["Gloria English 1","Lesson 11","Magic Bag","pear|梨子|0,cookie|餅乾|0,apple|蘋果|1,egg|蛋|1,ice cream cone|冰淇淋甜筒|0,orange|柳丁|0,jam|果醬|1,ant|螞蟻|1,English|英文|0,teacher|老師|0"],
-      ["Gloria English 1","Lesson 12","Do you remember?","Oh, dear!|糟糕了！|0,it|它；牠|1,wet|濕的|1,sun|太陽|1,robot|機器人|0,see|看到|1,hear|聽到|1,smell|聞到|1,taste|嚐到|1,feel|感覺|1"],
-      ["Gloria English 1","Lesson 13","Is it a cat?","dog|狗|1,cat|貓|1,bird|鳥|1,fish|魚|1,elephant|大象|0,pet|寵物|1,shop|商店|1,mop|拖地；拖把|0,hot|熱的|0,want|想要|0"],
-      ["Gloria English 1","Lesson 14","What color is it?","red|紅色|1,yellow|黃色|0,pink|粉紅色|1,green|綠色|1,purple|紫色|0,orange|橘色|0,blue|藍色|1,color|顏色；著色|1,sorry|對不起|0,picture|圖片|0"],
-      ["Gloria English 1","Lesson 15","Which is your dog?","big|大的|1,small|小的|0,long|長的|1,short|短的|1,which|哪一個|1,animal|動物|0,fly|飛|0,swim|游泳|1,jump|跳|1,fat|胖的|1"],
-      ["Gloria English 1","Lesson 16","Do you remember?","empty|空的|0,full|滿的|0,sir|先生；老師|1,What color|什麼顏色|0,Here you are.|給你|0,duck|鴨子|1,glass|玻璃杯|1,kite|風箏|1,moon|月亮|1,money|錢|0"],
-      ["Gloria English 1","Lesson 17","What is this?","swing|鞦韆|1,see-saw|翹翹板|0,slide|溜滑梯|1,jungle gym|兒童攀爬鐵架|0,this|這個|1,that|那個|1,sit|坐|0,kick|踢|1,during|在...期間|0,break time|休息時間|0"],
-      ["Gloria English 1","Lesson 18","Days of the Week","Sunday|星期日|1,Monday|星期一|0,Tuesday|星期二|0,Wednesday|星期三|0,Thursday|星期四|0,Friday|星期五|0,Saturday|星期六|0,today|今天|0,have to|必須|0,week|星期|1"],
-      ["Gloria English 1","Lesson 19","Holidays","Lunar New Year|農曆新年|0,Moon Festival|中秋節|0,Children's Day|兒童節|0,Christmas|聖誕節|0,holiday|假日|1,know|知道|0,like|喜歡|1,moon cake|月餅|1,barbecue|烤肉|0,idea|主意|0"],
-      ["Gloria English 1","Lesson 20","Do you remember?","monkey|猴子|0,on|在...上面|1,there are|有|0,after school|放學後|0,class|課；班級|1,go|去|1,help|幫忙|1,play|玩；彈(樂器)|1,piano|鋼琴|0,watch|看|0"],
-      ["Gloria English 1","Lesson 21","Breakfast Time","bread|麵包|0,milk|牛奶|1,cereal|穀片|0,pancake|煎薄餅|1,juice|果汁|1,congee|粥|0,yummy|好吃的|1,breakfast|早餐|0,eating|(正在)吃|1,drinking|(正在)喝|1"],
-      ["Gloria English 1","Lesson 22","But","boy|男孩|1,girl|女孩|1,man|男人|0,woman|女人|0,but|但是|1,twins|雙胞胎|0,opposite|相反的(詞)|0,cap|棒球帽|1,thin|瘦的|1,ugly|醜的|1"],
-      ["Gloria English 1","Lesson 23","Where is she?","car|汽車|1,bicycle|腳踏車|0,motorcycle|摩托車|0,scooter|機車|1,truck|貨車；卡車|1,where|哪裡|0,look at|看著|1,in|在...裡面|1,over|在...上方|1,under|在...下面|0"],
-      ["Gloria English 1","Lesson 24","Do you remember?","candy|糖果|1,lollipop|棒棒糖|0,fries|薯條|1,pizza|披薩|0,sandwich|三明治|1,hamburger|漢堡|0,for|給|1,desk|書桌|1,chair|椅子|1,about|關於|0"],
-      ["Gloria English 1","Lesson 25","Show Me","handkerchief|手帕|0,tissue paper|面紙|0,fingernails|手指甲|1,homework|功課|1,good morning|早安|0,show|讓...看|1,clean|乾淨的|1,forgot|忘記了|0,test|考試|1,box|盒子；箱子|1"],
-      ["Gloria English 1","Lesson 26","What is he?","teacher|老師|1,student|學生|0,doctor|醫生|0,nurse|護理師|0,too|也|1,old|老的|1,think|認為；想|1,deep|深的|0,ride|騎|0,cute|可愛的|1"],
-      ["Gloria English 1","Lesson 27","Is she a policewoman?","policeman|警察|0,policewoman|女警察|0,actor|男演員|0,actress|女演員|0,strong|強壯的|1,nice|好心的|1,run|跑|1,fast|快|1,so|所以|1,mean|壞心的|1"],
-      ["Gloria English 1","Lesson 28","Do you remember?","driver|司機|0,listen|聽|0,bee|蜜蜂|1,lake|湖|1,game|遊戲；比賽|1,hide|躲藏|1,wide|寬的|1,rope|繩子|0,hope|希望|1,mute|無聲的|1"],
-
-      // --- GLORIA ENGLISH 2 (Lessons 1 - 28) ---
-      ["Gloria English 2","Lesson 1","What's his name?","uncle|叔叔；伯父；舅舅|0,aunt|姑姑；阿姨|0,son|兒子|1,daughter|女兒|0,cousin|堂(表)兄弟姐妹|0,name|名字|1,he|他|1,she|她|1,look|看|1,family|家庭；家人|1"],
-      ["Gloria English 2","Lesson 2","What's he like?","young|年輕的|0,happy|快樂的|1,strong|強壯的|1,old|年老的|1,sad|傷心的；難過的|1,weak|虛弱的|1,friend|朋友|0,best|最好的|1,who|誰|1,yes|是的；對的|1"],
-      ["Gloria English 2","Lesson 3","May I drink some water?","eat|吃|1,drink|喝|1,read|讀|1,draw|畫|1,hungry|餓的|0,thirsty|渴的|1,hot|熱的|1,cold|冷的|1,homework|回家功課|1,juice|果汁|0"],
-      ["Gloria English 2","Lesson 4","Do you remember?","father|爸爸|1,mother|媽媽|1,brother|哥哥；弟弟|1,sister|姊姊；妹妹|1,short|矮的|1,tall|高的|1,fast|快的|1,slow|慢的|1,catch|接|0,throw|丟|0"],
-      ["Gloria English 2","Lesson 5","Open your book, please.","open|打開|0,close|關上|1,go|去|1,come|來|0,stand up|起立|1,sit down|坐下|1,door|門|1,now|現在|1,should|應該|0,children|孩子們|0"],
-      ["Gloria English 2","Lesson 6","Are they tigers?","penguin|企鵝|0,giraffe|長頸鹿|0,koala|無尾熊|0,lion|獅子|0,tiger|老虎|1,bear|熊|1,those|那些|1,animal|動物|1,zoo|動物園|1,these|這些|1"],
-      ["Gloria English 2","Lesson 7","Where is my towel?","swimsuit|泳裝|1,umbrella|雨傘|1,towel|毛巾|0,suntan lotion|防曬乳液|0,sunglasses|太陽眼鏡|1,behind|在...後面|0,beside|在...旁邊|0,where|在哪裡|1,head|頭部|1,wear|戴；穿|1"],
-      ["Gloria English 2","Lesson 8","Do you remember?","panda|熊貓|0,elephant|大象|0,wolf|狼|0,afraid|害怕的|0,dog|狗|1,chair|椅子|1,note|音符|1,cut|切|1,table|桌子|1,ride|騎|1"],
-      ["Gloria English 2","Lesson 9","What are you looking at?","star|星星|1,sun|太陽|1,moon|月亮|1,comet|彗星|0,meteor shower|流星雨|0,telescope|天文望遠鏡|1,sky|天空|1,wonder|想要知道|1,can|可以；能夠|1,diamond|鑽石|0"],
-      ["Gloria English 2","Lesson 10","Whose hat is this?","tie|領帶|1,socks|襪子|1,shoes|鞋子|0,glasses|眼鏡|1,coat|外套|1,hat|帽子|1,smelly|臭的|1,belt|皮帶|1,whose|誰的|0,my|我的|1"],
-      ["Gloria English 2","Lesson 11","What are you wearing?","shirt|襯衫|1,skirt|裙子|1,dress|洋裝|1,blouse|女用襯衫|0,pants|長褲|1,shorts|短褲|1,baby|嬰兒|1,today|今天|1,birthday suit|裸體(光溜溜的)|0,woman|女人|0"],
-      ["Gloria English 2","Lesson 12","Do you remember?","wearing|穿|0,yellow|黃色|0,color|顏色|1,looking at|看|1,It is|它是|1,They are|他們是|1,flag|旗子|1,class|班級|1,words|單字|1,fill in|填入|1"],
-      ["Gloria English 2","Lesson 13","What are these?","banana|香蕉|1,papaya|木瓜|1,watermelon|西瓜|0,guava|芭樂|0,grapes|葡萄|1,fruit|水果|1,like|喜歡|1,heavy|重的|1,bag|袋子|1,orange|柳橙|0"],
-      ["Gloria English 2","Lesson 14","Where are my mangoes?","watches|手錶(複數)|0,brushes|梳子(複數)|1,mangoes|芒果(複數)|1,boxes|箱子(複數)|1,bathroom|浴室|1,breakfast|早餐|0,time|時間|1,school|學校|1,hurry up|快點|1,glasses|玻璃杯(複數)|1"],
-      ["Gloria English 2","Lesson 15","What are they?","prince|王子|0,princess|公主|0,witch|女巫|1,monster|怪物|1,handsome|帥的|0,ugly|醜的|1,cute|可愛的|1,grow up|長大|1,astronaut|太空人|0,artist|畫家|1"],
-      ["Gloria English 2","Lesson 16","Do you remember?","this|這|1,that|那|1,under|在...之下|1,between|在...之間|0,wish|希望|1,when|何時|1,cash|現金|1,math|數學|1,chin|下巴|1,thick|厚的|1"],
-      ["Gloria English 2","Lesson 17","There is a crab.","sea shell|貝殼|1,crab|螃蟹|1,sea gull|海鷗|0,rock|石頭|0,sand castle|沙堡|0,beach|海灘|1,beautiful|美麗的|0,help|援助|1,sunny|晴天的|1,very|非常；很|1"],
-      ["Gloria English 2","Lesson 18","What do you have?","sticker|貼紙|1,stamp|郵票|1,coin|硬幣；銅板|1,marble|彈珠|1,any|任何的|1,have|有|1,collect|蒐集|1,but|但是|1,train|火車|1,gray|灰色|1"],
-      ["Gloria English 2","Lesson 19","How many stickers do you have?","eleven|十一|0,twelve|十二|0,thirteen|十三|1,fourteen|十四|1,fifteen|十五|0,sixteen|十六|1,seventeen|十七|1,eighteen|十八|1,nineteen|十九|1,twenty|二十|1"],
-      ["Gloria English 2","Lesson 20","Do you remember?","triangle|三角形|0,circle|圓形|0,square|正方形|0,heart|心形|0,how many|多少|1,count|數|1,diamond|菱形|0,hard|硬的|1,soft|軟的|1,sheep|綿羊|1"],
-      ["Gloria English 2","Lesson 21","Where are you?","living room|客廳|1,kitchen|廚房|0,dining room|飯廳|0,bedroom|臥房|1,take a shower|沖澡|1,cook|煮|1,home|家|1,sleep|睡覺|1,boat|船|1,show|展示|1"],
-      ["Gloria English 2","Lesson 22","Do this! Do that!","wake up|醒來|1,comb|梳|0,brush|刷|1,quickly|快點|1,hair|頭髮|1,put on|穿上；戴上|0,face|臉|1,clothes|衣服|1,late|遲的；晚的|0,nag|嘮叨|1"],
-      ["Gloria English 2","Lesson 23","I would like a hamburger.","hamburger|漢堡|1,fried chicken|炸雞|0,chicken nuggets|雞塊|0,corn soup|玉米湯|0,coke|可樂|1,coffee|咖啡|0,large|大的|1,meal|餐|1,small|小的|1,iced|冰的|1"],
-      ["Gloria English 2","Lesson 24","Do you remember?","castle|城堡|0,woods|森林|1,mean|壞心的|1,tired|疲累的|0,run away|逃跑|1,save|拯救|1,ever after|從此以後|0,food|食物|1,of course|當然|0,nice|心地善良的|1"],
-      ["Gloria English 2","Lesson 25","Where do you come from?","the U.S.A|美國|1,Canada|加拿大|1,England|英國|1,France|法國|0,Japan|日本|0,Taiwan|台灣|1,world|世界|1,visit|參觀；拜訪|1,cowboy|牛仔|0,president|總統|0"],
-      ["Gloria English 2","Lesson 26","Count to 60.","thirty|三十|1,forty|四十|1,fifty|五十|1,sixty|六十|1,minutes|分鐘|0,every day|每天|1,good night|晚安|0,hour|小時|1,white|白色|1,black|黑色|1"],
-      ["Gloria English 2","Lesson 27","It's Christmas!","Santa Claus|聖誕老人|0,reindeer|馴鹿|0,sleigh|雪橇|0,Merry Christmas|聖誕快樂|1,Christmas tree|聖誕樹|1,decorate|裝飾|0,doll|洋娃娃|1,snowman|雪人|1,present|禮物|1,toy|玩具|1"],
-      ["Gloria English 2","Lesson 28","Do you remember?","French|法國的；法國人|1,come from|來自|0,cap|帽子|1,shop|商店|1,bill|帳單|1,clock|時鐘|1,road|馬路|1,mail|郵件|1,review|複習|0,which|哪一個|1"]
+      ["Gloria English 1","Lesson 1","Greetings",[["good","好的"],["bad","壞的"],["great","很棒的"],["thank you","謝謝你"],["fine","很好的"],["you","你"],["I","我"],["mood","心情"],["happy","快樂的"],["sad","傷心的"]]],
+      ["Gloria English 1","Lesson 2","What's your name?",[["Mr.","先生"],["meet","認識"],["hello","哈囉"],["my","我的"],["your","你的"],["goodbye","再見"],["first name","名字"],["last name","姓氏"],["full name","全名"],["spell","拼寫"]]],
+      ["Gloria English 1","Lesson 3","Give me your book, please.",[["book","書"],["pencil","鉛筆"],["eraser","橡皮擦"],["ruler","尺"],["give","給"],["please","請"],["stand up","站立"],["sit down","坐下"],["bring","帶來"],["school","學校"]]],
+      ["Gloria English 1","Lesson 4","Do you remember?",[["pen","原子筆"],["pencil case","鉛筆盒"],["schoolbag","書包"],["how","如何"],["bus","公車"],["take out","拿出來"],["put away","收起來"],["pick up","撿起"],["put down","放下"],["me","我"]]],
+      ["Gloria English 1","Lesson 5","My Family",[["father","爸爸"],["mother","媽媽"],["sister","姊姊;妹妹"],["brother","哥哥;弟弟"],["grandfather","祖父;外公"],["grandmother","祖母;外婆"],["tall","高的"],["short","矮的"],["little","小的"],["house","房子"]]],
+      ["Gloria English 1","Lesson 6","What is it?",[["ball","球"],["doll","洋娃娃"],["robot","機器人"],["squirt gun","水槍"],["cool","酷的"],["very","非常"],["pretty","漂亮的"],["favorite","喜愛的"],["toy","玩具"],["move","移動"]]],
+      ["Gloria English 1","Lesson 7","Can you count?",[["one","一"],["two","二"],["three","三"],["four","四"],["five","五"],["six","六"],["seven","七"],["eight","八"],["nine","九"],["ten","十"]]],
+      ["Gloria English 1","Lesson 8","Do you remember?",[["who","誰"],["what","什麼"],["like","像..."],["have","有"],["can","能;可以"],["count","算數"],["lucky","幸運的"],["number","數字"],["mommy","媽媽"],["daddy","爸爸"]]],
+      ["Gloria English 1","Lesson 9","What time is it?",[["time","時間"],["late","遲到的"],["get up","起床"],["go to bed","上床睡覺"],["o'clock","...點鐘"],["no","不"],["dinner","晚餐"],["hat","帽子"],["hit","打;擊中"],["wolf","狼"]]],
+      ["Gloria English 1","Lesson 10","How's the weather?",[["sunny","晴朗的"],["cloudy","多雲的"],["rainy","下雨的"],["go hiking","登山健行"],["weather","天氣"],["need","需要"],["let's = let us","讓我們"],["umbrella","雨傘"],["raincoat","雨衣"],["rain boots","雨靴"]]],
+      ["Gloria English 1","Lesson 11","Magic Bag",[["pear","梨子"],["cookie","餅乾"],["apple","蘋果"],["egg","蛋"],["ice cream cone","冰淇淋甜筒"],["orange","柳丁"],["jam","果醬"],["ant","螞蟻"],["English","英文"],["teacher","老師"]]],
+      ["Gloria English 1","Lesson 12","Do you remember?",[["Oh, dear!","糟糕了!"],["it","它;牠"],["wet","濕的"],["sun","太陽"],["robot","機器人"],["see","看到"],["hear","聽到"],["smell","聞到"],["taste","嚐到"],["feel","感覺"]]],
+      ["Gloria English 1","Lesson 13","Is it a cat?",[["dog","狗"],["cat","貓"],["bird","鳥"],["fish","魚"],["elephant","大象"],["pet","寵物"],["shop","商店"],["mop","拖地;拖把"],["hot","熱的"],["want","想要"]]],
+      ["Gloria English 1","Lesson 14","What color is it?",[["red","紅色"],["yellow","黃色"],["pink","粉紅色"],["green","綠色"],["purple","紫色"],["orange","橘色"],["blue","藍色"],["color","顏色;著色"],["sorry","對不起"],["picture","圖片"]]],
+      ["Gloria English 1","Lesson 15","Which is your dog?",[["big","大的"],["small","小的"],["long","長的"],["short","短的"],["which","哪一個"],["animal","動物"],["fly","飛"],["swim","游泳"],["jump","跳"],["fat","胖的"]]],
+      ["Gloria English 1","Lesson 16","Do you remember?",[["empty","空的"],["full","滿的"],["sir","先生;老師"],["What color","什麼顏色"],["Here you are.","給你"],["duck","鴨子"],["glass","玻璃杯"],["kite","風箏"],["moon","月亮"],["money","錢"]]],
+      ["Gloria English 1","Lesson 17","What is this?",[["swing","鞦韆"],["see-saw","翹翹板"],["slide","溜滑梯"],["jungle gym","兒童攀爬鐵架"],["this","這個"],["that","那個"],["sit","坐"],["kick","踢"],["during","在...期間"],["break time","休息時間"]]],
+      ["Gloria English 1","Lesson 18","Days of the Week",[["Sunday","星期日"],["Monday","星期一"],["Tuesday","星期二"],["Wednesday","星期三"],["Thursday","星期四"],["Friday","星期五"],["Saturday","星期六"],["today","今天"],["have to","必須"],["week","星期"]]],
+      ["Gloria English 1","Lesson 19","Holidays",[["Lunar New Year","農曆新年"],["Moon Festival","中秋節"],["Children's Day","兒童節"],["Christmas","聖誕節"],["holiday","假日"],["know","知道"],["like","喜歡"],["moon cake","月餅"],["barbecue","烤肉"],["idea","主意"]]],
+      ["Gloria English 1","Lesson 20","Do you remember?",[["monkey","猴子"],["on","在...上面"],["there are","有"],["after school","放學後"],["class","課;班級"],["go","去"],["help","幫忙"],["play","玩;彈(樂器)"],["piano","鋼琴"],["watch","看"]]],
+      ["Gloria English 1","Lesson 21","Breakfast Time",[["bread","麵包"],["milk","牛奶"],["cereal","穀片"],["pancake","煎薄餅"],["juice","果汁"],["congee","粥"],["yummy","好吃的"],["breakfast","早餐"],["eating","(正在)吃"],["drinking","(正在)喝"]]],
+      ["Gloria English 1","Lesson 22","But",[["boy","男孩"],["girl","女孩"],["man","男人"],["woman","女人"],["but","但是"],["twins","雙胞胎"],["opposite","相反的(詞)"],["cap","棒球帽"],["thin","瘦的"],["ugly","醜的"]]],
+      ["Gloria English 1","Lesson 23","Where is she?",[["car","汽車"],["bicycle","腳踏車"],["motorcycle","摩托車"],["scooter","機車"],["truck","貨車;卡車"],["where","哪裡"],["look at","看著"],["in","在...裡面"],["over","在...上方"],["under","在...下面"]]],
+      ["Gloria English 1","Lesson 24","Do you remember?",[["candy","糖果"],["lollipop","棒棒糖"],["fries","薯條"],["pizza","披薩"],["sandwich","三明治"],["hamburger","漢堡"],["for","給"],["desk","書桌"],["chair","椅子"],["about","關於"]]],
+      ["Gloria English 1","Lesson 25","Show Me",[["handkerchief","手帕"],["tissue paper","面紙"],["fingernails","手指甲"],["homework","功課"],["good morning","早安"],["show","讓...看"],["clean","乾淨的"],["forgot","忘記了"],["test","考試"],["box","盒子;箱子"]]],
+      ["Gloria English 1","Lesson 26","What is he?",[["teacher","老師"],["student","學生"],["doctor","醫生"],["nurse","護理師"],["too","也"],["old","老的"],["think","認為;想"],["deep","深的"],["ride","騎"],["cute","可愛的"]]],
+      ["Gloria English 1","Lesson 27","Is she a policewoman?",[["policeman","警察"],["policewoman","女警察"],["actor","男演員"],["actress","女演員"],["strong","強壯的"],["nice","好心的"],["run","跑"],["fast","快"],["so","所以"],["mean","壞心的"]]],
+      ["Gloria English 1","Lesson 28","Do you remember?",[["driver","司機"],["listen","聽"],["bee","蜜蜂"],["lake","湖"],["game","遊戲;比賽"],["hide","躲藏"],["wide","寬的"],["rope","繩子"],["hope","希望"],["mute","無聲的"]]],
+      ["Gloria English 2","Lesson 1","What's his name?",[["he","他"],["she","她"],["his","他的"],["her","她的"],["new","新的"],["friend","朋友"],["classmate","同班同學"],["same","相同的"],["different","不同的"],["welcome","歡迎"]]],
+      ["Gloria English 2","Lesson 2","What's he like?",[["smart","聰明的"],["shy","害羞的"],["lazy","懶惰的"],["funny","好笑的"],["brave","勇敢的"],["quiet","安靜的"],["noisy","吵鬧的"],["naughty","頑皮的"],["active","活潑的"],["kind","親切的"]]],
+      ["Gloria English 2","Lesson 3","May I drink some water?",[["water","水"],["tea","茶"],["coffee","咖啡"],["soup","湯"],["may","可以"],["some","一些"],["thirsty","口渴的"],["hungry","飢餓的"],["restroom","洗手間"],["sure","當然"]]],
+      ["Gloria English 2","Lesson 4","Do you remember?",[["read","閱讀"],["write","寫"],["draw","畫畫"],["sing","唱歌"],["dance","跳舞"],["sleep","睡覺"],["walk","走路"],["talk","說話"],["cry","哭"],["laugh","笑"]]],
+      ["Gloria English 2","Lesson 5","Open your book, please.",[["open","打開"],["close","關上"],["door","門"],["window","窗戶"],["light","電燈"],["turn on","打開(電器)"],["turn off","關掉(電器)"],["clean","擦乾淨;打掃"],["blackboard","黑板"],["be quiet","安靜"]]],
+      ["Gloria English 2","Lesson 6","Are they tigers?",[["tiger","老虎"],["lion","獅子"],["bear","熊"],["zebra","斑馬"],["giraffe","長頸鹿"],["hippo","河馬"],["zoo","動物園"],["they","他們;牠們"],["scary","嚇人的"],["dangerous","危險的"]]],
+      ["Gloria English 2","Lesson 7","How many birds are there?",[["cow","母牛"],["pig","豬"],["sheep","綿羊"],["horse","馬"],["chicken","雞"],["rabbit","兔子"],["farm","農場"],["how many","多少"],["tree","樹"],["grass","草"]]],
+      ["Gloria English 2","Lesson 8","Do you remember?",[["park","公園"],["flower","花"],["pond","池塘"],["bench","長椅"],["butterfly","蝴蝶"],["frog","青蛙"],["turtle","烏龜"],["snake","蛇"],["spider","蜘蛛"],["bug","蟲子"]]],
+      ["Gloria English 2","Lesson 9","Where is my towel?",[["towel","毛巾"],["toothbrush","牙刷"],["toothpaste","牙膏"],["soap","肥皂"],["comb","梳子"],["bathroom","浴室"],["bedroom","臥室"],["kitchen","廚房"],["living room","客廳"],["behind","在...後面"]]],
+      ["Gloria English 2","Lesson 10","Whose hat is this?",[["whose","誰的"],["coat","外套"],["jacket","夾克"],["sweater","毛衣"],["scarf","圍巾"],["gloves","手套"],["socks","襪子"],["shoes","鞋子"],["glasses","眼鏡"],["watch","手錶"]]],
+      ["Gloria English 2","Lesson 11","What are you wearing?",[["T-shirt","T恤"],["shirt","襯衫"],["pants","長褲"],["skirt","裙子"],["dress","洋裝"],["shorts","短褲"],["baby","嬰兒"],["today","今天"],["birthday suit","裸體;光溜溜的"],["wear","穿著"]]],
+      ["Gloria English 2","Lesson 12","Do you remember?",[["bed","床"],["sofa","沙發"],["table","桌子"],["lamp","檯燈"],["clock","時鐘"],["mirror","鏡子"],["next to","在...旁邊"],["in front of","在...前面"],["between","在...之間"],["find","找到"]]],
+      ["Gloria English 2","Lesson 13","What are you doing?",[["cooking","(正在)煮飯"],["washing","(正在)洗"],["cleaning","(正在)打掃"],["watching TV","(正在)看電視"],["listening to music","(正在)聽音樂"],["playing games","(正在)玩遊戲"],["doing homework","(正在)做功課"],["busy","忙碌的"],["free","有空的;免費的"],["now","現在"]]],
+      ["Gloria English 2","Lesson 14","Can you ride a bike?",[["ride a bike","騎腳踏車"],["play basketball","打籃球"],["play baseball","打棒球"],["play soccer","踢足球"],["skate","溜冰"],["cook","煮飯"],["drive","開車"],["speak English","說英文"],["well","很好地"],["try","嘗試"]]],
+      ["Gloria English 2","Lesson 15","Do you like apples?",[["banana","香蕉"],["grape","葡萄"],["watermelon","西瓜"],["strawberry","草莓"],["pineapple","鳳梨"],["mango","芒果"],["peach","水蜜桃"],["fruit","水果"],["sweet","甜的"],["sour","酸的"]]],
+      ["Gloria English 2","Lesson 16","Do you remember?",[["rice","米飯"],["noodles","麵條"],["meat","肉"],["chicken","雞肉"],["fish","魚肉"],["vegetable","蔬菜"],["salad","沙拉"],["cake","蛋糕"],["delicious","美味的"],["full","飽的"]]],
+      ["Gloria English 2","Lesson 17","Where are you going?",[["library","圖書館"],["supermarket","超級市場"],["bookstore","書店"],["post office","郵局"],["bank","銀行"],["hospital","醫院"],["restaurant","餐廳"],["movie theater","電影院"],["train station","火車站"],["go shopping","去購物"]]],
+      ["Gloria English 2","Lesson 18","How do you go to school?",[["by bus","搭公車"],["by car","搭汽車"],["by train","搭火車"],["by MRT","搭捷運"],["by bike","騎腳踏車"],["on foot","走路"],["airplane","飛機"],["boat","船"],["taxi","計程車"],["far","遠的"]]],
+      ["Gloria English 2","Lesson 19","Where do you come from?",[["Taiwan","台灣"],["USA","美國"],["UK","英國"],["Japan","日本"],["Korea","韓國"],["China","中國"],["Canada","加拿大"],["Australia","澳洲"],["country","國家"],["come from","來自"]]],
+      ["Gloria English 2","Lesson 20","Do you remember?",[["city","城市"],["town","城鎮"],["street","街道"],["road","路"],["left","左邊"],["right","右邊"],["turn left","左轉"],["turn right","右轉"],["go straight","直走"],["map","地圖"]]],
+      ["Gloria English 2","Lesson 21","What's the matter?",[["headache","頭痛"],["toothache","牙痛"],["stomachache","胃痛;肚子痛"],["fever","發燒"],["cold","感冒"],["sore throat","喉嚨痛"],["sick","生病的"],["tired","疲倦的"],["medicine","藥"],["take a rest","休息一下"]]],
+      ["Gloria English 2","Lesson 22","My Body",[["head","頭"],["eye","眼睛"],["ear","耳朵"],["nose","鼻子"],["mouth","嘴巴"],["hand","手"],["arm","手臂"],["leg","腿"],["foot","腳"],["hair","頭髮"]]],
+      ["Gloria English 2","Lesson 23","What season is it?",[["spring","春天"],["summer","夏天"],["fall","秋天"],["winter","冬天"],["season","季節"],["warm","溫暖的"],["cool","涼爽的"],["cold","寒冷的"],["windy","多風的"],["snowy","下雪的"]]],
+      ["Gloria English 2","Lesson 24","Do you remember?",[["year","年"],["month","月份"],["day","天;日子"],["birthday","生日"],["party","派對"],["gift","禮物"],["card","卡片"],["candle","蠟燭"],["wish","願望;希望"],["make a wish","許願"]]],
+      ["Gloria English 2","Lesson 25","What do you want to be?",[["singer","歌手"],["dancer","舞者"],["writer","作家"],["artist","藝術家"],["cook","廚師"],["farmer","農夫"],["worker","工人"],["player","選手"],["dream","夢想"],["future","未來"]]],
+      ["Gloria English 2","Lesson 26","Let's go camping!",[["camping","露營"],["tent","帳篷"],["mountain","山"],["river","河流"],["beach","海灘"],["sea","海"],["sky","天空"],["star","星星"],["cloud","雲"],["night","夜晚"]]],
+      ["Gloria English 2","Lesson 27","It's Christmas!",[["Santa Claus","聖誕老公公"],["reindeer","馴鹿"],["sleigh","雪橇"],["stocking","聖誕襪"],["bell","鈴鐺"],["snow","雪"],["snowman","雪人"],["merry","快樂的"],["Eve","前夕"],["share","分享"]]],
+      ["Gloria English 2","Lesson 28","Do you remember?",[["always","總是"],["usually","通常"],["often","常常"],["sometimes","有時候"],["never","從不"],["early","早的"],["together","一起"],["everyone","每個人"],["everything","每件事"],["bye-bye","再見"]]],
+      ["LLL 1","Lesson 1","",[["one","一"],["meet","認識；相遇"],["class","班級"],["here","這裡"],["red","紅色"],["pen","筆"],["English","英語"],["teacher","老師"]]],
+      ["LLL 1","Lesson 2","",[["two","二"],["blue","藍色"],["book","書"],["green","綠色"],["pink","粉紅色"],["purple","紫色"],["pencil","鉛筆"],["Miss / miss","小姐 / 想念"]]],
+      ["LLL 1","Lesson 3","",[["three","三"],["cap","棒球帽"],["come","來"],["his","他的"],["please","請"],["yes","是的"],["this","這"],["whose","誰的"]]],
+      ["LLL 1","Lesson 4","",[["four","四"],["brown","棕色"],["eraser","橡皮擦"],["ruler","尺"],["schoolbag","書包"],["yellow","黃色"],["best","最好的"],["friend","朋友"]]],
+      ["LLL 1","Lesson 5","",[["five","五"],["ball","球"],["kick","踢"],["look","看"],["sorry","抱歉"],["your","你(們)的"],["no","不"],["thank","謝謝"]]],
+      ["LLL 1","Lesson 6","",[["six","六"],["basket","籃子"],["chair","椅子"],["desk","書桌"],["umbrella","傘"],["bicycle","腳踏車"],["pencil case","鉛筆盒"],["grade","年級"]]],
+      ["LLL 1","Lesson 7","",[["seven","七"],["boy","男孩"],["brother","兄弟"],["girl","女孩"],["my","我的"],["look out","小心"],["that","那"],["with","和…一起"]]],
+      ["LLL 1","Lesson 8","",[["eight","八"],["man","男人"],["sister","姊妹"],["woman","女人"],["he","他"],["father","父親"],["mother","母親"],["name","名字"]]],
+      ["LLL 1","Lesson 9","",[["nine","九"],["hello","哈囉"],["hungry","飢餓的"],["ready","準備好了"],["tea","茶"],["very","非常"],["I","我"],["hi","嗨"]]],
+      ["LLL 1","Lesson 10","",[["ten","十"],["dirty","髒的"],["cold","冷的"],["sleeping","在睡覺"],["hot","熱的"],["drinking","在喝"],["tired","累的"],["eating","在吃"]]],
+      ["LLL 1","Lesson 11","",[["eleven","十一"],["car","車子"],["in","在…裡面"],["nice","很好的"],["on","在…上面"],["picture","圖片；照片"],["what is = what's","什麼是"],["who is = who's","誰是"]]],
+      ["LLL 1","Lesson 12","",[["twelve","十二"],["black","黑色"],["gray","灰色"],["table","桌子"],["white","白色"],["breakfast","早餐"],["lunch","午餐"],["dinner","晚餐"]]],
+      ["LLL 1","Lesson 13","",[["thirteen","十三"],["a / an","一個"],["eat","吃"],["egg","蛋"],["dish","盤子"],["empty","空的"],["listen","聽"],["put","放"]]],
+      ["LLL 1","Lesson 14","",[["fourteen","十四"],["apple","蘋果"],["eggcup","蛋杯"],["orange","柳橙"],["school","學校"],["ice cream","冰淇淋"],["gift","禮物"],["ice cream cone","冰淇淋甜筒"]]],
+      ["LLL 1","Lesson 15","",[["fifteen","十五"],["actor","男演員"],["actress","女演員"],["funny","有趣的"],["hat","帽子"],["knock","敲(門)"],["put on","穿上；戴上"],["shoe","鞋子"]]],
+      ["LLL 1","Lesson 16","",[["sixteen","十六"],["cat","貓"],["dog","狗"],["mailman","郵差"],["policeman","警察"],["policewoman","女警察"],["schoolboy","男學生"],["schoolgirl","女學生"]]],
+      ["LLL 1","Lesson 17","",[["seventeen","十七"],["fat","胖的"],["give","給"],["name","名字"],["new","新的"],["which","哪一個"],["tall","高的"],["short","矮的；短的"]]],
+      ["LLL 1","Lesson 18","",[["eighteen","十八"],["lazy","懶惰的"],["clever","聰明的"],["thin","瘦的；薄的"],["old","老的；舊的"],["young","年輕的"],["handsome","帥氣的"],["beautiful","美麗的"]]],
+      ["LLL 1","Lesson 19","",[["nineteen","十九"],["see","看"],["open","打開"],["banana","香蕉"],["it","它；牠"],["P.E. (Physical Education)","體育"],["bag","袋子；書包"],["math","數學"]]],
+      ["LLL 1","Lesson 20","",[["big","大的"],["small","小的"],["heavy","重的"],["light","輕的"],["long","長的"],["full","滿的"],["thick","厚的"],["empty","空的"]]],
+      ["LLL 1","Lesson 21","",[["come","來"],["my","我的"],["side","邊"],["pull","拉"],["or","或者"],["nationality","國籍"],["German","德國的；德國人；德文"],["French","法國的；法國人；法文"]]],
+      ["LLL 1","Lesson 22","",[["flag","旗子"],["American","美國的；美國人"],["Italian","義大利的；義大利人；義大利文"],["English","英國的；英國人；英文"],["England","英國"],["Germany","德國"],["France","法國"],["Italy","義大利"]]],
+      ["LLL 1","Lesson 23","",[["box","盒子"],["one","一個"],["me","我"],["not","不"],["Jack-in-the-box","驚喜盒"],["language","語言"],["speak","說"],["place","地方"]]],
+      ["LLL 1","Lesson 24","",[["cup","杯子"],["get","得到"],["get up","起床"],["visit","拜訪"],["come from","來自"],["Taiwan","台灣"],["country","國家；鄉下"],["city","城市"]]],
+      ["LLL 1","Lesson 25","",[["at","在"],["bill","帳單"],["door","門"],["letter","信"],["there is = there's","有"],["how many","多少"],["room","房間"],["house","房子"]]],
+      ["LLL 1","Lesson 26","",[["near","在...附近"],["shop","商店"],["street","街道"],["cheese","起司"],["sandwich","三明治"],["make","做"],["ketchup","蕃茄醬"],["beef","牛肉"],["tomato","蕃茄"],["yummy","美味的"]]],
+      ["LLL 1","Lesson 27","",[["color","顏色"],["locker","櫃子"],["these","這些"],["flag","旗子"],["Thank you.","謝謝你"],["P.E. teacher","體育老師"],["box","盒子"],["fish","魚"],["floor","地板"],["sleep","睡覺"]]],
+      ["LLL 1","Lesson 28","",[["on top of","在...的上面"],["in back of","在...的後面"],["next to","在...的旁邊"],["in front of","在...的前面"],["under","在...的下面"],["spider","蜘蛛"],["time","時間"],["water","水"],["web","蜘蛛網"],["house","房子"]]],
+      ["LLL 1","Lesson 29","",[["at once","馬上"],["clean","乾淨的；打掃"],["dirty","髒的"],["hands","手(複數)"],["now","現在"],["show","展示"],["they","他們"],["towel","毛巾"],["wash","洗"],["go","去"]]],
+      ["LLL 1","Lesson 30","",[["thirty","三十"],["her","她的"],["exercise book","練習本"],["room","房間"],["mess","混亂"],["happy","快樂的"],["mad","生氣"],["put","放"],["mom","媽媽"],["clothes","衣服"]]],
+      ["LLL 1","Lesson 31","",[["coin","硬幣"],["heads","(錢幣)正面"],["our","我們的"],["tails","(錢幣)反面"],["their","他們的"],["favorite","最喜歡的"],["holiday","假日"],["grape","葡萄"],["grocery","雜貨店"],["hungry","飢餓的"]]],
+      ["LLL 1","Lesson 32","",[["its","它的；牠的"],["my","我的"],["bread","麵包"],["store","商店"],["buy","買"],["laugh","笑"],["cry","哭"],["angry","生氣的"],["scared","害怕的"],["plane","飛機"]]],
+      ["LLL 1","Lesson 33","",[["sit down","坐下"],["those","那些"],["tight","緊的"],["try on","試穿"],["just right","剛剛好"],["lady","小姐；女士"],["learn","學習"],["English","英語"],["study","唸書；研讀"],["dress","洋裝"]]],
+      ["LLL 1","Lesson 34","",[["soccer","足球"],["warm","溫暖的"],["dinner","晚餐"],["food","食物"],["win","贏"],["lose","輸"],["buy","買"],["sell","賣"],["often","時常"],["apple","蘋果"]]],
+      ["LLL 1","Lesson 35","",[["pretty","漂亮的"],["stamp","郵票"],["then","那麼"],["two","兩個"],["collect","收集"],["hear","聽"],["noise","噪音"],["bus","公車"],["bus stop","公車站"],["wait","等待"]]],
+      ["LLL 1","Lesson 36","",[["stingy","小氣的"],["generous","慷慨的"],["a little","一點點"],["a lot","很多"],["park","公園"],["people","人們"],["show","給…看；展示"],["ticket","票券"],["get on","上車"],["get off","下車"]]],
+      ["LLL 1","Lesson 37","",[["happy","高興的"],["student(s)","學生(們)"],["twins","雙胞胎"],["how many","多少"],["popcorn","爆米花"],["push","推"],["child","孩子"],["chair","椅子"],["children","孩子們"],["sad","難過的"]]],
+      ["LLL 1","Lesson 38","",[["he is = he's","他是"],["policeman","警員"],["policemen","警員(複數)"],["robot","機器人"],["policewomen","女警(複數)"],["bowl","碗"],["blanket","毯子"],["look for","尋找"],["play","玩"],["toy","玩具"]]],
+      ["LLL 1","Lesson 39","",[["hard","硬的"],["rag","抹布"],["instead","代替"],["package","包裹"],["leave...alone","離…遠一點"],["Hurry up!","快點!"],["quickly","迅速地"],["put in","放…進去"],["pocket money","零用錢"],["pocket","口袋"]]],
+      ["LLL 1","Lesson 40","",[["forty","四十"],["take out","拿…出來"],["drink","喝"],["flower","花"],["fly","飛"],["bee","蜜蜂"],["garden","花園"],["purple","紫色"],["land","降落"],["full","滿的；飽的"]]],
+      ["LLL 1","Lesson 41","",[["bell","鈴"],["both","兩者"],["time","時間"],["late","遲到的"],["playground","操場"],["principal","校長"],["classroom","教室"],["sweet","甜的"],["bike","腳踏車"],["every day","每天"]]],
+      ["LLL 1","Lesson 42","",[["thirsty","渴的"],["because","因為"],["fast","快速的"],["hole","洞"],["ride","騎"],["ring","按鈴；戒指"],["wheel","輪子"],["again","又"],["outside","戶外"],["tell","告訴"]]],
+      ["LLL 1","Lesson 43","",[["asleep","睡著的"],["breakfast","早餐"],["holiday","節日"],["wake up","醒來"],["o'clock","…點鐘"],["perhaps","也許"],["quiet","安靜的"],["still","仍然"],["today","今天"],["upstairs","樓上"]]],
+      ["LLL 1","Lesson 44","",[["animal","動物"],["men","男人(複數)"],["mailmen","郵差(複數)"],["women","女人(複數)"],["lazybones","懶骨頭"],["person","人"],["tree","樹"],["bird","鳥"],["yard","院子"],["window","窗戶"]]],
+      ["LLL 1","Lesson 45","",[["all","全部"],["candy","糖果"],["each","每一"],["how much","多少"],["lollipop","棒棒糖"],["dollar","元"],["come","來"],["open","打開"],["bread","麵包"],["baby","嬰兒"]]],
+      ["LLL 1","Lesson 46","",[["cookie","餅乾"],["him","他"],["them","他們"],["us","我們"],["near","近的"],["far","遠的"],["deep","深的"],["wide","寬的"],["grandfather","祖父"],["everyone","每個人"]]],
+      ["LLL 1","Lesson 47","",[["chocolate","巧克力"],["count","數一數"],["for","為了..."],["prize","獎品"],["right","對的；右邊"],["share","分享"],["there are","有"],["free time","空閒時間"],["after","在……之後"],["before","在……之前"]]],
+      ["LLL 1","Lesson 48","",[["twenty","二十"],["eight","八"],["five","五"],["four","四"],["six","六"],["seven","七"],["schoolgirl(s)","女學生(們)"],["three","三"],["noisy","吵鬧的"],["soccer","足球"]]],
+      ["LLL 1","Lesson 49","",[["any","任何的"],["fine","很好"],["mail","郵寄；郵件"],["mailbox","郵筒"],["minute(s)","分鐘"],["some","一些"],["email","電子郵件"],["wash","洗"],["brush","刷"],["face","臉"]]],
+      ["LLL 1","Lesson 50","",[["fifty","五十"],["gate","大門；出入口"],["jar","罐子"],["refrigerator","電冰箱"],["shelf","書架；架子"],["truck","卡車"],["wall","牆"],["juice","果汁"],["put on","穿上(衣服)"],["teeth","牙齒"]]],
+      ["LLL 1","Lesson 51","",[["glasses","眼鏡"],["doctor","醫生"],["over there","在那裡"],["near","靠近"],["here","這裡"],["under","在...下面"],["newspaper","報紙"],["perhaps","也許"],["pocket","口袋"],["silly","傻的"]]],
+      ["LLL 1","Lesson 52","",[["gate","大門"],["rag","抹布"],["shelf","架子"],["refrigerator","冰箱"],["jar","罐子"],["fridge","冰箱"],["truck","卡車"],["glass","玻璃杯；玻璃"]]],
+      ["LLL 1","Lesson 53","",[["let's","讓我們..."],["play","玩"],["hide-and-seek","躲迷藏"],["count","數"],["ready","準備好了"],["can","能；會"],["behind","在...的後面"],["tree","樹"],["beside","在...的旁邊"],["funny","奇怪的；好笑的"]]],
+      ["LLL 1","Lesson 54","",[["where","哪裡"],["apartment","公寓"],["bedroom","臥房"],["bathroom","浴室"],["restroom","洗手間；廁所"],["kitchen","廚房"],["house","房子"],["living room","客廳"],["basement","地下室"],["dining room","飯廳"]]],
+      ["LLL 1","Lesson 55","",[["hold","握著"],["kite","風箏"],["stand","站立"],["between","在...的中間"],["pull","拉"],["like","像..."],["bird","鳥"],["can't","不能；不會"],["building","建築物"],["high","高的"]]],
+      ["LLL 1","Lesson 56","",[["lady","女士"],["in front of","在...的前面"],["home","家"],["sky","天空"],["pet","寵物"],["bike","腳踏車"],["over","在...上方"],["interesting","有趣的"]]],
+      ["LLL 1","Lesson 57","",[["do","做"],["exercise","運動"],["jump","跳"],["together","一起"],["stop","停"],["line","排；列"],["knees","膝蓋(複數)"],["toes","腳趾(複數)"]]],
+      ["LLL 1","Lesson 58","",[["wash","洗"],["face","臉"],["close","關"],["airplane","飛機"],["airport","機場"],["excuse me","不好意思"],["laugh","笑"],["touch","摸"]]],
+      ["LLL 1","Lesson 59","",[["bring","帶來"],["soccer","足球"],["football","橄欖球；足球(英式英語)"],["all","全部的"],["quick","快的"],["pass","傳"],["goal","進球得分"],["lollipop","棒棒糖"],["friend","朋友"],["restaurant","餐廳"]]],
+      ["LLL 1","Lesson 60","",[["sixty","六十"],["jacket","夾克"],["pants","褲子"],["socks","襪子(複數)"],["fork","叉子"],["plate","盤子"],["spoon","湯匙"],["knife","刀子"]]],
+      ["LLL 1","Lesson 61","",[["light","點燃"],["fire","火"],["ladder","梯子"],["dear","親愛的"],["well...","嗯..."],["nest","巢"],["chimney","煙囪"],["show","給...看"]]],
+      ["LLL 1","Lesson 62","",[["moment","片刻"],["three","三"],["pretty","漂亮的"],["water","水"],["make","做"],["yard","院子；庭院"],["inside","在...裡面"],["street","街道"]]],
+      ["LLL 1","Lesson 63","",[["paper","紙"],["boat","船"],["fill","裝滿"],["sink","水槽"],["faucet","水龍頭"],["turn on","開"],["fold","摺疊"],["turn off","關"],["at once","立刻"],["piece","張；片；塊"]]],
+      ["LLL 1","Lesson 64","",[["radio","收音機"],["coat","外套"],["tooth","牙齒"],["toothache","牙痛"],["bored","覺得無聊的"],["boring","令人無聊的"],["excited","覺得興奮的"],["exciting","令人興奮的"],["shirt","襯衫"],["feel","感覺"]]],
+      ["LLL 1","Lesson 65","",[["head","頭"],["try","試試"],["easy","簡單的"],["of course","當然"],["watch","看"],["upside-down","上下顛倒"],["full","滿的"],["grass","青草"]]],
+      ["LLL 1","Lesson 66","",[["ride","騎"],["horse","馬"],["basketball","籃球"],["take","攜帶；拿取"],["talk","說話；談話"],["ear","耳朵"],["eye","眼睛"],["mouth","嘴巴"],["foot","腳"],["feet","腳(複數)"]]],
+      ["LLL 1","Lesson 67","",[["flat","平的"],["tire","輪胎"],["tube","內胎"],["still","仍然"],["bubbles","氣泡"],["wheel","輪子"],["hole","洞"],["basin","臉盆"]]],
+      ["LLL 1","Lesson 68","",[["seventeen","十七"],["mommy","媽媽"],["eighteen","十八"],["daddy","爸爸"],["tired","累的"],["family","家庭；家人"],["pump up","打氣"],["take...off","把...拿下來"]]],
+      ["LLL 1","Lesson 69","",[["throw","丟"],["turn","輪流"],["game","遊戲"],["stone","石頭"],["movie","電影"],["we","我們"],["mouse","老鼠"],["movie theater","電影院"]]],
+      ["LLL 1","Lesson 70","",[["seventy","七十"],["windows","窗戶(複數)"],["fire station","消防站"],["museum","博物館"],["library","圖書館"],["post office","郵局"],["bank","銀行"],["police station","警察局"],["police officer","警察"],["hospital","醫院"]]],
+      ["LLL 1","Lesson 71","",[["through","透過"],["telescope","望遠鏡"],["lake","湖"],["pick up","撿起來"],["stick","木棍"],["happen","發生"],["swim","游泳"],["across","越過"],["teeth","牙齒(複數)"],["back","回來"]]],
+      ["LLL 1","Lesson 72","",[["hill","小山丘"],["run","跑"],["jump rope","跳繩"],["computer","電腦"],["office","辦公室"],["telephone","電話"],["cellphone","手機"],["call","打電話給..."]]],
+      ["LLL 1","Lesson 73","",[["birthday","生日"],["card","卡片"],["years old","歲"],["today","今天"],["present","禮物"],["say","說"],["answer","回答"],["ask","問"],["chocolate","巧克力"],["made of","用...做的"]]],
+      ["LLL 1","Lesson 74","",[["fly","飛"],["lots of","很多"],["fun","有趣的；樂趣"],["find","找到"],["have","有"],["great","很棒的"],["sick","生病的"],["hurt","受傷"]]],
+      ["LLL 1","Lesson 75","",[["enjoy","享受"],["party","派對"],["wear","穿戴"],["eat","吃"],["cookies","餅乾"],["drink","喝"],["lemonade","檸檬水"],["popcorn","爆米花"]]],
+      ["LLL 1","Lesson 76","",[["candles","蠟燭(複數)"],["blow out","吹熄"],["cheers","歡呼"],["shout","叫"],["hip","歡呼聲"],["hurray","萬歲"],["branch","樹枝"],["climb","爬；登上"]]],
+      ["LLL 1","Lesson 77","",[["store-room","儲藏室"],["flashlight","手電筒"],["right","對的"],["rest","休息"],["basketball","籃球運動；籃球"],["soccer","足球運動"],["tennis","網球運動"],["sports","運動的；運動(複數)"]]],
+      ["LLL 1","Lesson 78","",[["quiet","安靜的"],["only","只是"],["noise","聲音；噪音"],["hear","聽見"],["dirty","髒的"],["sometimes","有時候"],["river","河"],["fishing","釣魚"]]],
+      ["LLL 1","Lesson 79","",[["sugar","糖"],["tea","茶"],["taste","嚐嚐"],["coffee","咖啡"],["any","任何的"],["milk","牛奶"],["first","第一"],["second","第二"],["third","第三"],["about","大約；關於"]]],
+      ["LLL 1","Lesson 80","",[["eighty","八十"],["teapot","茶壺"],["bottle","瓶子"],["dance","跳舞"],["doll","玩偶；洋娃娃"],["different","不一樣的"],["nurse","護士"],["away","離開"]]],
+      ["LLL 1","Lesson 81","",[["help","幫助"],["cut","切"],["bread","麵包"],["slices","片(複數)"],["thick","厚的"],["bread-knife","麵包刀"],["jam","果醬"],["nearly","幾乎"],["hide","把...藏起來；躲藏"],["spot","斑點"]]],
+      ["LLL 1","Lesson 82","",[["coffee-pot","咖啡壺"],["maybe","也許"],["hope","希望"],["hit","打；碰撞"],["hike","健行"],["sale","拍賣；特價"],["smell","聞起來"],["flower","花"],["love","愛；喜愛"],["snowman","雪人"]]],
+      ["LLL 1","Lesson 83","",[["chalk","粉筆"],["draw","畫"],["picture","圖"],["paint","用顏料畫；刷油漆"],["nose","鼻子"],["eyes","眼睛(複數)"],["hair","頭髮"],["arm","手臂"]]],
+      ["LLL 1","Lesson 84","",[["ink","墨水"],["can","罐子"],["watermelon","西瓜"],["other","其他的"],["grape","葡萄"],["pumpkin","南瓜"],["sweet","甜的"],["thing","東西；物品"]]],
+      ["LLL 1","Lesson 85","",[["take out","拿出來"],["bar","條"],["right","右"],["left","左"],["music","音樂"],["photo","照片"],["kid","小孩"],["juice","果汁"],["more","更多的；較多的"],["know","知道；認識"]]],
+      ["LLL 1","Lesson 86","",[["pair","一對"],["need","需要"],["nothing","什麼都沒有"],["glue","膠水"],["inside","在...裡面"],["lamp","燈"],["last","最後的"],["parent","父、母親"],["person","人"],["people","人們；人(複數)"]]],
+      ["LLL 1","Lesson 87","",[["shopping-list","購物清單"],["cupboard","廚櫃"],["honey","蜂蜜"],["much","很多的"],["alone","單獨的；獨自的"],["bookstore","書店"],["need","需要"],["supermarket","超級市場"],["soon","不久；很快地"],["department store","百貨公司"]]],
+      ["LLL 1","Lesson 88","",[["a lot of","很多的"],["bowl","碗"],["many","多的"],["banana","香蕉"],["little","少的(不可數)"],["spill","溢出"],["few","少的(可數)"],["bake","烘；烤"],["river","河流"],["trip","(短程的)旅行"]]],
+      ["LLL 1","Lesson 89","",[["butter","奶油"],["tomato","蕃茄"],["flour","麵粉"],["tin","鐵罐"],["be careful","小心"],["never mind","沒關係"],["floor","地板"],["market","市場"],["butterfly","蝴蝶"],["still","仍然；靜止"]]],
+      ["LLL 1","Lesson 90","",[["ninety","九十"],["rice","米"],["lemon","檸檬"],["fruit","水果"],["pear","梨子"],["peach","水蜜桃"],["toothpaste","牙膏"],["carrot","胡蘿蔔"],["potato","馬鈴薯"],["soap","肥皂"]]],
+      ["LLL 1","Lesson 91","",[["meat","肉"],["beans","豆子(複數)"],["like","喜歡"],["bite","咬"],["meal","餐"],["noodles","麵(複數)"],["pork","豬肉"],["chicken","雞；雞肉"],["pie","派"],["salad","沙拉"]]],
+      ["LLL 1","Lesson 92","",[["want","要"],["then","那麼"],["goodbye","再見"],["bye","再見"],["sure","當然；確定的"],["key","鑰匙"],["duck","鴨子；鴨肉"],["fish","釣魚；魚；魚肉"],["dumpling","水餃"],["cook","廚師；做菜"]]],
+      ["LLL 1","Lesson 93","",[["buy","買"],["large","大的"],["tube","管；條"],["small","小的"],["money","錢"],["forget","忘記"],["change","零錢"],["cheese","起司"],["slices","片(複數)"],["pizza","披薩"]]],
+      ["LLL 1","Lesson 94","",[["cube","(立方體)塊"],["cousin","堂、表兄弟姊妹"],["daughter","女兒"],["grandfather","外公；爺爺"],["son","兒子"],["grandmother","外婆；奶奶"],["uncle","叔叔；舅舅；姑丈；姨丈"],["grandpa","外公；爺爺"],["aunt","阿姨；姑姑；伯母；舅媽"],["grandma","外婆；奶奶"]]],
+      ["LLL 1","Lesson 95","",[["snow","下雪"],["buttons","鈕釦(複數)"],["pipe","煙斗"],["snowman","雪人"],["sheep","綿羊"],["garden","院子；花園"],["panda","貓熊；熊貓"],["lion","獅子"],["hippo","河馬"],["monkey","猴子"]]],
+      ["LLL 1","Lesson 96","",[["soup","湯"],["vegetables","蔬菜(複數)"],["bear","熊"],["turtle","烏龜"],["elephant","大象"],["koala","無尾熊"],["tiger","老虎"],["zoo","動物園"],["zebra","斑馬"],["rabbit","兔子"]]],
+      ["LLL 1","Lesson 97","",[["time","時間"],["bed","床"],["sleepy","想睡的"],["television","電視"],["story","故事"],["beef","牛肉"],["when","何時"],["yummy","好吃的；美味的"],["how","如何"],["why","為什麼"]]],
+      ["LLL 1","Lesson 98","",[["minute","分"],["both","兩者"],["fast asleep","熟睡的"],["fast","快的"],["slow","慢的"],["strong","強壯的"],["whale","鯨"],["who","誰"],["what","什麼"],["where","在哪裡"]]],
+      ["LLL 1","Lesson 99","",[["name","名字"],["French","法國的；法國人"],["map","地圖"],["world","世界"],["country","國家"],["from","從..."],["France","法國"],["capital","首都"],["city","城市"],["Paris","巴黎"]]],
+      ["LLL 1","Lesson 100","",[["hundred","百"],["Chinese","中文"],["England","英國"],["London","倫敦"],["Italy","義大利"],["Rome","羅馬"],["Germany","德國"],["Berlin","柏林"],["America","美國"],["Washington D.C.","華盛頓特區"]]],
+      ["LLL 1","Lesson 101","",[["often","常常"],["careless","粗心的"],["mistake","錯誤"],["laugh","笑"],["cover","封面"],["sometimes","有時候"],["never","從不"],["work","工作"],["always","總是"],["neat","整潔的"]]],
+      ["LLL 1","Lesson 102","",[["early","早的"],["well behaved","很乖的"],["sad","傷心的"],["smart","聰明的"],["so","所以"],["soldier","軍人"],["sofa","沙發"],["hamburger","漢堡"],["French fries","薯條"],["test","考試"]]],
+      ["LLL 1","Lesson 103","",[["blackboard","黑板"],["weather","天氣"],["spring","春天"],["warm","溫暖的"],["summer","夏天"],["cool","涼爽的"],["fall","秋天"],["best","最好的"],["winter","冬天"],["season","季節"]]],
+      ["LLL 1","Lesson 104","",[["sunny","晴天的"],["wet","濕的"],["dry","乾的"],["windy","刮風的"],["freezing","寒冷的"],["T-shirt","T恤"],["sweater","毛衣"],["rainbow","彩虹"],["rainy","下雨的"],["cloudy","多雲的"]]],
+      ["LLL 1","Lesson 105","",[["semester","學期"],["year","年"],["first","第一"],["begin","開始"],["end","結束"],["second","第二"],["vacation","假期"],["beach","海灘"],["naughty","頑皮的"],["tidy","整齊的"]]],
+      ["LLL 1","Lesson 106","",[["January","一月"],["February","二月"],["March","三月"],["April","四月"],["May","五月"],["June","六月"],["month","月"],["typhoon","颱風"],["really","真正地"],["zero","零"]]],
+      ["LLL 1","Lesson 107","",[["Britain","英國"],["north","北"],["south","南"],["shine","照耀"],["east","東"],["wind","風"],["west","西"],["rain","下雨"],["rise","升起"],["set","(日)落"]]],
+      ["LLL 1","Lesson 108","",[["rarely","罕見地"],["forest","森林"],["July","七月"],["August","八月"],["September","九月"],["October","十月"],["November","十一月"],["December","十二月"],["day","白天"],["night","夜晚"]]],
+      ["LLL 1","Lesson 109","",[["get up","起床"],["every","每一"],["morning","早上"],["usually","通常"],["stay","停留"],["noon","中午"],["lunch","午餐"],["afternoon","下午"],["arrive","到達"],["evening","晚上"]]],
+      ["LLL 1","Lesson 110","",[["housework","家事"],["brush","刷"],["shower","淋浴"],["sing","唱歌"],["trash","垃圾"],["song","歌曲"],["singer","歌手"],["homework","家庭作業"],["sweep","掃"],["sleep","睡覺"]]],
+      ["LLL 1","Lesson 111","",[["quarter","一刻"],["park","公園"],["past","過"],["half","半"],["tonight","今晚"],["snake","蛇"],["climb","爬"],["speak","說"],["live","住"],["wake up","醒來"]]],
+      ["LLL 1","Lesson 112","",[["train","火車"],["ticket","票"],["bus stop","公車站"],["motorcycle","摩托車"],["station","車站"],["walk","走路"],["scooter","輕型機車"],["language","語言"],["taxi","計程車"],["question","問題"]]],
+      ["LLL 1","Lesson 113","",[["drive","開(車)"],["suddenly","突然"],["get out","(從乘坐工具)下車"],["worker","工作者"],["driver","司機"],["drum","鼓"],["dream","夢"],["start","開始"],["chase","追逐"],["scary","可怕的"]]],
+      ["LLL 1","Lesson 114","",[["twenty","二十"],["on time","準時"],["shoes","鞋子(複數)"],["shorts","短褲"],["skirt","裙子"],["strawberry","草莓"],["star","星星"],["sport","運動"],["backyard","後院"],["footprint","腳印"]]],
+      ["LLL 1","Lesson 115","",[["Monday","星期一"],["terrible","糟糕的"],["hurry","匆忙的"],["Tuesday","星期二"],["Wednesday","星期三"],["Thursday","星期四"],["piano","鋼琴"],["Friday","星期五"],["way","路；方向"],["well","很好地；健康的"]]],
+      ["LLL 1","Lesson 116","",[["Saturday","星期六"],["Sunday","星期日"],["week","星期"],["family","家庭；家人"],["spend","度過"],["weekend","周末"],["paint","顏料；塗上顏色"],["picture","圖片；照片"]]],
+      ["LLL 1","Lesson 117","",[["tomorrow","明天"],["going to","將要"],["yesterday","昨天"],["waiter","男服務生"],["waitress","女服務生"],["wait","等待"],["circus","馬戲團"],["dance","跳舞"]]],
+      ["LLL 1","Lesson 118","",[["forecast","預報"],["instead","代替"],["skin","皮膚"],["job","工作"],["welcome","歡迎"],["worry","擔心"],["word","字"],["spell","拼寫"]]],
+      ["LLL 1","Lesson 119","",[["clock","鐘"],["work","(機械)運轉"],["next","下一個"],["watchmaker's","鐘錶行"],["fix","修理"],["put...together","組裝..."],["pieces","零件(複數)"],["will","將會"]]],
+      ["LLL 1","Lesson 120","",[["travel","旅行"],["visit","拜訪"],["mountain","山"],["amusement park","遊樂園"],["robot","機器人"],["wonderful","很棒的"],["sea","大海"],["ship","船"]]],
+      ["LLL 2","Lesson 1","",[["clothes","衣服"],["rush","匆忙"],["downstairs","樓下"],["number","號碼"],["quick","快的"],["address","地址"]]],
+      ["LLL 2","Lesson 2","",[["helmet","安全帽"],["swing","揮動"],["score","分數"],["pitch","投球"],["home run","全壘打"]]],
+      ["LLL 2","Lesson 3","",[["on the way","在途中"],["test","考試"],["pass","傳"],["fresh","新鮮的"],["kitchen","廚房"],["history","歷史"]]],
+      ["LLL 2","Lesson 4","",[["tell","告訴"],["wood","木頭"],["poem","詩"],["window","窗戶"],["story","故事"]]],
+      ["LLL 2","Lesson 5","",[["sunglasses","太陽眼鏡"],["bank","銀行"],["suit","適合"],["computer","電腦"],["assistant","店員；助理"],["restaurant","餐廳"],["library","圖書館"]]],
+      ["LLL 2","Lesson 6","",[["notebook","筆記本"],["board","黑板"],["globe","地球儀；地球"],["photo","照片"],["clock","時鐘"],["size","尺寸"],["bookshelf","書架"],["huge","龐大的"]]],
+      ["LLL 2","Lesson 7","",[["lesson","課程"],["alien","外星人"],["interesting","有趣的"],["hiking","登山健行"],["lake","湖"],["fishing","釣魚"]]],
+      ["LLL 2","Lesson 8","",[["bridge","橋"],["attic","閣樓"],["garage","車庫"],["basement","地下室"],["yard","院子"]]],
+      ["LLL 2","Lesson 9","",[["know","知道"],["stream","溪流"],["understand","了解"],["without","沒有"],["station","車站"],["boil","沸騰"],["tourist","觀光客"]]],
+      ["LLL 2","Lesson 10","",[["live","居住"],["speak","說(話)"],["absent","缺席的"],["office","辦公室"]]],
+      ["LLL 2","Lesson 11","",[["professor","教授"],["wife","妻子"],["opposite","在...對面"],["run after","追趕"],["remember","記得"],["shower","陣雨；淋浴"],["thing","事情"],["notice","注意"],["leave","離開"]]],
+      ["LLL 2","Lesson 12","",[["cupboard","碗櫥"],["take out","拿出來"],["hide","躲藏"],["before","在…之前"],["hide-and-seek","捉迷藏"],["crunch","咬嚼的嘎吱聲"]]],
+      ["LLL 2","Lesson 13","",[["next door","在隔壁"],["finally","最後"],["gossip","長舌婦"],["pen pal","筆友"],["housework","家事"],["send","寄送"],["pajamas","睡衣"],["side","邊"]]],
+      ["LLL 2","Lesson 14","",[["train","火車"],["garage","車庫"],["guitar","吉他"],["supermarket","超級市場"],["post office","郵局"]]],
+      ["LLL 2","Lesson 15","",[["weigh","秤…的重量"],["ocean","海洋"],["myself","我自己"],["jet","噴射機"],["scale","秤"],["heart","心臟"],["slot","投幣口"]]],
+      ["LLL 2","Lesson 16","",[["whale","鯨魚"],["stand","站立"],["imagine","想像"]]],
+      ["LLL 2","Lesson 17","",[["glue","膠水"],["study","研讀"],["mix","混和"],["teach","教導"],["stir","攪拌"],["cactus","仙人掌"]]],
+      ["LLL 2","Lesson 18","",[["violin","小提琴"],["hug","擁抱"],["chess","西洋棋"],["bow","鞠躬"],["tennis","網球"],["healthy","健康的"]]],
+      ["LLL 2","Lesson 19","",[["present","禮物"],["crocodile","鱷魚"],["piggy bank","撲滿"],["alligator","短吻鱷"]]],
+      ["LLL 2","Lesson 20","",[["mix up","混淆"],["lighter","比較淡的"],["exactly","確切地"],["darker","比較深的"]]],
+      ["LLL 2","Lesson 21","",[["hang","掛"],["nail","釘子"],["need","需要"],["finger","手指"],["mark","記號"],["bandage","繃帶"],["hammer","鐵鎚"]]],
+      ["LLL 2","Lesson 22","",[["loaf","一條(麵包)"],["ice","冰"],["tower","塔"],["change","改變"]]],
+      ["LLL 2","Lesson 23","",[["chilly","寒冷的"],["paint","油漆"],["leak","漏"],["feed","餵"],["brush","刷"],["clean","打掃"]]],
+      ["LLL 2","Lesson 24","",[["freezing","極冷的"],["captain","船長"],["showery","陣雨的"],["practice","練習"],["scene","場景"],["choose","選擇"]]],
+      ["LLL 2","Lesson 25","",[["band","樂隊"],["singer","歌手"],["sound","聽起來"],["voice","聲音"],["hear","聽見"],["member","成員"],["own","自己的"],["lucky","幸運的"]]],
+      ["LLL 2","Lesson 26","",[["sour","酸的"],["soft","軟的"],["bitter","苦的"],["metal","金屬"],["sweet","甜的"],["moth","蛾"],["smell","聞起來"],["although","雖然"],["loud","大聲的"]]],
+      ["LLL 2","Lesson 27","",[["bake","烘；烤"],["neighbor","鄰居"],["find","發現"],["toothbrush","牙刷"],["cement","水泥"],["prize","獎"],["dentist","牙醫"],["hope","希望"]]],
+      ["LLL 2","Lesson 28","",[["plastic","塑膠"],["dry","乾的"],["wet","濕的"],["wonder","想知道"]]],
+      ["LLL 2","Lesson 29","",[["pipe","煙斗"],["light bulb","燈泡"],["mouth","嘴"],["glass","玻璃"],["liquid","液體"],["solid","固體"]]],
+      ["LLL 2","Lesson 30","",[["suit","套裝"],["arm","手臂"],["skirt","裙子"],["kind","仁慈的"],["beard","鬍鬚"],["bottom","底部"]]],
+      ["LLL 2","Lesson 31","",[["doctor","醫生"],["cold","感冒"],["sick","生病的"],["climb","攀爬"],["well","健康的"],["kite","風箏"],["tongue","舌頭"],["neighbor","鄰居"]]],
+      ["LLL 2","Lesson 32","",[["headache","頭痛"],["himself","他自己"],["toothache","牙痛"],["away","離開"],["weak","虛弱的"],["stuck","黏附"],["awful","很糟的"]]],
+      ["LLL 2","Lesson 33","",[["medicine","藥"],["angry","生氣的"],["poison","毒藥"],["superhero","超級英雄"],["strawberry","草莓"],["pretend","假裝"],["taste","嚐起來"]]],
+      ["LLL 2","Lesson 34","",[["fever","發燒"],["poor","貧窮的"],["single","單身的"],["wish","希望"],["married","已婚的"],["would like","想要"],["rich","有錢的"]]],
+      ["LLL 2","Lesson 35","",[["back seat","後座"],["truth","事實"],["shouldn't","不應該"],["clinic","診所"],["park","停車"],["boss","老板"],["care","在乎"],["bored","覺得無聊的"],["job","工作"]]],
+      ["LLL 2","Lesson 36","",[["machine","機器"],["name","取名字"],["silence","肅靜"],["mountain","山"],["Tibet","西藏"],["language","語言"],["breathe","呼吸"]]],
+      ["LLL 2","Lesson 37","",[["yourself","你自己"],["son","兒子"],["gravy","肉汁"],["daughter","女兒"],["pour","倒"],["nephew","姪子；外甥"],["parents","父母"],["niece","姪女；外甥女"],["husband","丈夫"],["cousin","堂(表)兄弟姊妹"]]],
+      ["LLL 2","Lesson 38","",[["push","推"],["wedding","婚禮"],["hold","拿著"],["bench","長椅凳"],["hurt","疼痛"],["sofa","沙發"],["nervous","緊張的"],["act","演戲"]]],
+      ["LLL 2","Lesson 39","",[["haircut","理髮"],["bark","狗吠"],["barber shop","理髮店"],["teenager","青少年"],["next","下一個"],["argument","爭吵"],["shave","刮鬍子"]]],
+      ["LLL 2","Lesson 40","",[["special","特別的"],["corner","角落"],["wonderful","極好的"],["melt","融化"],["gown","長禮服"],["lava","熔岩"],["popular","流行的"],["volcano","火山"],["each other","互相"]]],
+      ["LLL 2","Lesson 41","",[["fight","打架"],["break up","分開"],["mirror","鏡子"],["certain","確定的"],["for example","例如"],["daily","每日的"],["belt","皮帶"],["sweater","毛衣"]]],
+      ["LLL 2","Lesson 42","",[["baby carriage","嬰兒車"],["field","田野"],["smoke","抽菸"],["bite","咬"],["information","資料"],["particular","特定的"],["necklace","項鍊"],["purse","女用手提包"]]],
+      ["LLL 2","Lesson 43","",[["before","在…之前"],["yesterday","昨天"],["find","找到"],["clearly","明確地"],["container","容器"],["kettle","燒水水壺"],["silver","銀"],["gold","金"]]],
+      ["LLL 2","Lesson 44","",[["thief","小偷"],["prison","監獄"],["country","鄉下"],["garden","花園"],["similar","相像的"],["pattern","花樣；圖案"],["guess","猜"],["gift","禮物"]]],
+      ["LLL 2","Lesson 45","",[["diary","日記"],["frighten away","嚇走"],["totally","完全地"],["destroy","毀壞"],["cotton","棉"],["wool","羊毛"],["special","特別的"],["trouble","麻煩"]]],
+      ["LLL 2","Lesson 46","",[["church","教堂"],["grocery store","雜貨店"],["period","時期"],["explain","解釋"],["belief","信仰"],["culture","文化"],["common","共同的"],["traditional","傳統的"]]],
+      ["LLL 2","Lesson 47","",[["ago","之前"],["ring","戒指"],["entirely","完全地"],["hotel","旅館"],["heat","熱度"],["meaning","意思"],["wallet","皮夾"]]],
+      ["LLL 2","Lesson 48","",[["village","村莊"],["store room","儲藏室"],["bakery","麵包店"],["butcher","肉販"],["weight","重量"],["death","死亡"],["slippers","拖鞋"],["sneakers","運動鞋"],["population","人口"]]],
+      ["LLL 2","Lesson 49","",[["scientist","科學家"],["clever","聰明的"],["missing","消失的"],["refuse","拒絕"],["insist","堅持"],["office","辦公室"],["taxi","計程車"]]],
+      ["LLL 2","Lesson 50","",[["join","加入"],["reason","理由"],["therefore","因此"],["corner","角落"],["violin","小提琴"],["neighborhood","鄰近"],["radio","收音機"],["program","節目"]]],
+      ["LLL 2","Lesson 51","",[["again","又；再"],["date","日期"],["dentist","牙醫"],["ancient","遠古的"],["firm","堅決的"],["result","結果"],["mall","購物中心"],["neighbor","鄰居"]]],
+      ["LLL 2","Lesson 52","",[["stationery store","文具店"],["worry","擔心"],["offer","提供"],["modern","現代的"],["parents","父母"],["model","範例"]]],
+      ["LLL 2","Lesson 53","",[["cupcake","小蛋糕"],["understand","了解"],["artist","藝術家"],["invent","發明"],["inventor","發明家"],["leather","皮革"]]],
+      ["LLL 2","Lesson 54","",[["aircraft","飛機"],["ocean","海洋"],["famous","有名的"],["son","兒子"],["daughter","女兒"],["bathrobe","浴袍"]]],
+      ["LLL 2","Lesson 55","",[["match","火柴"],["afraid","恐怕"],["hit","打"],["human","人類"],["describe","形容"],["necessary","必要的"],["kind","種類"]]],
+      ["LLL 2","Lesson 56","",[["drug store","藥房"],["murder","謀殺"],["prefer","比較喜歡"],["avoid","避免"],["jog","慢跑"],["baby-sit","當臨時保姆"],["elevator","電梯"]]],
+      ["LLL 2","Lesson 57","",[["restaurant","餐廳"],["soup","湯"],["steak","牛排"],["course","一道菜"],["yum","好吃"],["treat","請客"]]],
+      ["LLL 2","Lesson 58","",[["fever","發燒"],["cold","感冒"],["the measles","麻疹"],["the flu","流感"],["parrot","鸚鵡"],["quite","相當的"],["volleyball","排球"],["international","國際的"]]],
+      ["LLL 2","Lesson 59","",[["arrive","到達"],["stay","停留"],["wait","等待"],["travel","搭乘"],["flute","長笛"],["water-pistol","水槍"]]],
+      ["LLL 2","Lesson 60","",[["pay","付款"],["fill","裝滿"],["bright","明亮的"],["even","甚至"],["sailor","水手"],["several","數個"],["complete","完全的"],["tennis","網球"],["person","人"]]],
+      ["LLL 2","Lesson 61","",[["bunch","束"],["flower","花"],["carry","攜帶"],["return","返回"],["smile","微笑"],["same","相同的"],["better","較好的"],["rather","相當的"]]],
+      ["LLL 2","Lesson 62","",[["cart","馬車"],["follow","跟隨"],["remain","留下"],["copy","抄寫"],["exercise","習題"],["suggest","建議"]]],
+      ["LLL 2","Lesson 63","",[["town","城鎮"],["notice","注意到"],["cry","大叫"],["donkey","驢子"],["across","橫越"],["road","路"],["middle","中間"],["traffic","交通"]]],
+      ["LLL 2","Lesson 64","",[["photograph","照片"],["knock","敲"],["touch","觸摸"],["fence","籬笆"],["active","活躍的"],["activity","活動"]]],
+      ["LLL 2","Lesson 65","",[["still","仍然"],["farmer","農夫"],["must","必須"],["push","推"],["pull","拉"],["move","移動"],["laugh","笑"],["museum","博物館"]]],
+      ["LLL 2","Lesson 66","",[["goal","射門得分"],["month","月"],["play","戲劇"],["important","重要的"],["alone","單獨的"],["outgoing","外向的"],["shy","害羞的"]]],
+      ["LLL 2","Lesson 67","",[["shout","大叫"],["carrot","胡蘿蔔"],["call","喊叫"],["idea","主意"],["end","結束"],["drama","戲劇"],["western","西方的"]]],
+      ["LLL 2","Lesson 68","",[["conversation","會話"],["rude","粗魯的"],["problem","問題"],["suggestion","建議"],["put off","延期"],["fail","不及格"],["exam","考試"],["although","雖然"]]],
+      ["LLL 2","Lesson 69","",[["soon","不久"],["casual","非正式的"],["science","科學"],["cartoon","卡通"],["novel","小說"],["classical","古典的"],["golf","高爾夫球"],["million","百萬"]]],
+      ["LLL 2","Lesson 70","",[["movie theater","電影院"],["rare","罕見的"],["borrow","借"],["recent","最近的"],["internet","網際網路"],["interest","興趣"]]],
+      ["LLL 2","Lesson 71","",[["unlucky","不幸運的"],["bread-knife","麵包刀"],["iodine","碘酒"],["hurt","痛"],["around","環繞"],["mind","在乎"]]],
+      ["LLL 2","Lesson 72","",[["shut","關閉"],["strange","奇怪的"],["noise","噪音"],["light","燈"],["made...of","用…做的"],["prince","王子"]]],
+      ["LLL 2","Lesson 73","",[["hear","聽到"],["about","關於"],["downstairs","樓下"],["kitchen","廚房"],["afraid","害怕"],["voice","聲音"],["roll over","翻滾"]]],
+      ["LLL 2","Lesson 74","",[["during","在…期間"],["Europe","歐洲"],["war","戰爭"],["own","擁有"],["marry","結婚"],["in a flash","即刻"],["fur","皮毛"]]],
+      ["LLL 2","Lesson 75","",[["early","早的"],["untidy","不整齊的"],["as well","也"],["correct","正確的"],["difficult","困難的"],["expect","期待"],["hole","洞"]]],
+      ["LLL 2","Lesson 76","",[["pocket money","零用錢"],["uniform","制服"],["aunt","伯母；姨；姑"],["boss","老闆"],["feed","餵食"],["bark","狗吠"]]],
+      ["LLL 2","Lesson 77","",[["note","紙條"],["message","信息"],["garbage can","垃圾桶"],["pass...along","傳下去"],["straight","直的"],["curly","捲的"]]],
+      ["LLL 2","Lesson 78","",[["midnight","半夜"],["recess","休息時間"],["married","已婚的"],["single","單身的"],["close","親密的"],["experience","經驗"]]],
+      ["LLL 2","Lesson 79","",[["the other day","前幾天"],["string","細繩"],["windy","刮風的"],["sight","視線"],["reporter","記者"],["president","總統"]]],
+      ["LLL 2","Lesson 80","",[["desert","沙漠"],["cover","覆蓋"],["include","包括"],["mistaken","誤解的"],["plant","植物"],["survive","存活"]]],
+      ["LLL 2","Lesson 81","",[["heavily","激烈地"],["indoors","室內"],["puppet","木偶"],["sheet","張(紙)"],["large","大的"],["cork","軟木塞"],["busily","忙碌地"],["paint","著色"],["carefully","小心地"]]],
+      ["LLL 2","Lesson 82","",[["cement","水泥"],["metal","金屬"],["angrily","生氣地"],["thirstily","口渴地"],["hungrily","飢餓地"],["funnily","好玩地"]]],
+      ["LLL 2","Lesson 83","",[["raffle ticket","摸彩券"],["draw","抽出"],["another","另一個"],["lucky","幸運的"]]],
+      ["LLL 2","Lesson 84","",[["nail","釘子"],["hammer","鎚子"],["amount","總量"],["degree","度"],["blanket","毛毯"],["instead","代替"],["enough","足夠的"]]],
+      ["LLL 2","Lesson 85","",[["ill","生病的"],["the mumps","腮腺炎"],["yet","還未"],["get well soon","早日康復"],["nervous","緊張的"],["embarrassed","困窘的"]]],
+      ["LLL 2","Lesson 86","",[["just","剛剛"],["already","已經"],["scared","害怕的"],["bathtub","浴缸"],["broken","壞的"],["flashlight","手電筒"]]],
+      ["LLL 2","Lesson 87","",[["hooky","翹課"],["film","電影"],["glad","高興的"],["investigate","調查"],["discover","發現"],["divide","分成"],["create","創造"]]],
+      ["LLL 2","Lesson 88","",[["carpet","地毯"],["sweep","掃"],["secretary","秘書"],["combine","結合"],["sort","分類"],["assistant","助理"]]],
+      ["LLL 2","Lesson 89","",[["unusual","不尋常的"],["Russia","俄羅斯"],["try on","試穿(戴)"],["Russian","俄羅斯人"],["Mexico","墨西哥"],["suit","適合"],["each other","互相"]]],
+      ["LLL 2","Lesson 90","",[["Africa","非洲"],["Asia","亞洲"],["South America","南美洲"],["North America","北美洲"],["on strike","罷工"],["deliver","遞送"],["business","商業"]]],
+      ["LLL 2","Lesson 91","",[["outside","外面"],["library","圖書館"],["climb","爬"],["since","自從"],["primary","主要的"],["cause","引起"],["appear","出現"],["crime","罪行"]]],
+      ["LLL 2","Lesson 92","",[["market","市場"],["strict","嚴格的"],["while","當"],["education","教育"],["agree","同意"]]],
+      ["LLL 2","Lesson 93","",[["police chief","警長"],["happen","發生"],["robbery","搶案；竊案"],["mistake","錯誤"],["scientist","科學家"],["ocean","海洋"]]],
+      ["LLL 2","Lesson 94","",[["last","持續"],["traffic-jam","交通阻塞"],["concert","音樂會"],["take place","發生"],["accident","意外"],["race","競賽"]]],
+      ["LLL 2","Lesson 95","",[["muddy","泥濘的"],["polish","擦亮"],["slippery","滑的"],["whoops","哎呀"],["ouch","唉喲"],["what's up","怎麼了"],["dangerous","危險的"]]],
+      ["LLL 2","Lesson 96","",[["basin","盆"],["pump up","打氣"],["direct","指揮"],["especially","特別地"],["subway","地下鐵"],["solve","解決"],["system","系統"],["lane","車道"]]],
+      ["LLL 2","Lesson 97","",[["light","點燃"],["claim","聲明"],["future","未來"],["focus on","集中焦點"],["ordinary","平常的"],["work out","解決"]]],
+      ["LLL 2","Lesson 98","",[["TRUE","真實的"],["in advance","事先"],["possible","可能的"],["sore","酸痛"],["clap","拍手"],["mechanic","技師"]]],
+      ["LLL 2","Lesson 99","",[["trick","惡作劇"],["brick","磚塊"],["ground","地面"],["moment","時刻"],["salesperson","銷售員"],["ski","滑雪"],["skate","溜冰"],["act","扮演"]]],
+      ["LLL 2","Lesson 100","",[["file","檔案"],["lock","鎖"],["stove","爐子"],["tool","工具"],["operate","操作"],["customer","顧客"],["interview","面試"],["apply","申請"]]],
+      ["LLL 2","Lesson 101","",[["lazy","懶惰的"],["waste","浪費"],["price","價錢"],["owner","擁有者"],["support","支持"],["contain","包含"],["receive","收到"],["discount","折扣"]]],
+      ["LLL 2","Lesson 102","",[["blow up","把…吹大"],["topic","題目"],["limit","限度"],["wedding","婚禮"],["congratulations","恭喜"],["fee","費用"]]],
+      ["LLL 2","Lesson 103","",[["all the way","一路上"],["order","順序"],["look forward to","期待"],["separate","分開"],["garage","車庫"],["iron","熨衣服"],["celebrate","慶祝"],["entire","整個的"]]],
+      ["LLL 2","Lesson 104","",[["ladder","梯子"],["college","學院"],["save","存"],["clear","晴朗的"],["pack","打包"],["suitcase","手提箱"]]],
+      ["LLL 2","Lesson 105","",[["spend","度過"],["picnic","野餐"],["start","發動"],["wonder","想知道"],["sign","簽名"],["trip","旅行"],["fire","開除"],["salary","薪水"]]],
+      ["LLL 2","Lesson 106","",[["crazy about","對…瘋狂"],["bear","熊"],["popular","受歡迎的"],["fasten","繫緊"],["hunt","打獵"],["as soon as","一…就…"],["search","搜尋"],["rope","繩索"]]],
+      ["LLL 2","Lesson 107","",[["front door","前門"],["robot","機器人"],["pass","通過"],["rule","規則"],["advice","建議"],["fortune","命運"]]],
+      ["LLL 2","Lesson 108","",[["believe","相信"],["zone","地區"],["ahead","在前地"],["behind","在…的後面"],["lawyer","律師"],["polite","有禮貌的"]]],
+      ["LLL 2","Lesson 109","",[["rain coat","雨衣"],["sorry","後悔"],["soaking wet","溼透了"],["catch","得到(疾病)"],["middle","中間"],["center","中央"],["judge","評斷"],["damage","損害"]]],
+      ["LLL 2","Lesson 110","",[["paint","著色"],["pick","摘"],["move","搬遷"],["weigh","秤重"],["steal","偷"],["insect","昆蟲"],["bone","骨頭"],["land","陸地"]]],
+      ["LLL 2","Lesson 111","",[["fireman","消防員"],["reach","碰觸到"],["just in time","及時"],["spread","散佈"],["seed","種子"],["area","區域"],["common","常見的"],["climate","氣候"]]],
+      ["LLL 2","Lesson 112","",[["quarter","一刻鐘"],["death","死亡"],["marriage","婚姻"],["shot","射擊"],["present","在場的"],["immediately","立即地"]]],
+      ["LLL 2","Lesson 113","",[["errand","差事"],["anyway","無論如何"],["cream","奶油"],["storm","暴風雨"],["airport","機場"],["injure","受傷"]]],
+      ["LLL 2","Lesson 114","",[["blow out","吹熄"],["principal","校長"],["van","箱型車"],["hospital","醫院"],["cough","咳嗽"],["sore throat","喉嚨痛"]]],
+      ["LLL 2","Lesson 115","",[["learn","學習"],["in front of","在……的前面"],["street light","街燈"],["hurt","受傷"],["seem","似乎"],["invite","邀請"]]],
+      ["LLL 2","Lesson 116","",[["prepare","準備"],["furniture","傢俱"],["basement","地下室"],["dessert","甜點"],["guest","客人"],["mile","英哩"],["poor","可憐的"],["magazine","雜誌"]]],
+      ["LLL 2","Lesson 117","",[["electricity","電力"],["change","更換"],["light bulb","燈泡"],["switch","開關"],["electric shock","觸電"],["relative","親戚"]]],
+      ["LLL 2","Lesson 118","",[["dead","死亡的"],["century","世紀"],["produce","生產"],["material","材料"],["ability","能力"],["truth","真實"],["whether","是否"],["form","格式"]]],
+      ["LLL 2","Lesson 119","",[["semester","學期"],["report card","成績單"],["mine","我的"],["belong","屬於"],["formal","正式的"],["poor","可憐的"],["practice","練習"],["model","模特兒"]]],
+      ["LLL 2","Lesson 120","",[["information","資料"],["factory","工廠"],["whole","整個的"],["express","表達"],["surprise","驚喜"],["comfortable","舒適的"],["product","產品"],["wax","蠟；打蠟"]]]
     ];
 
     function expandBuiltinBank() {
       const list = [];
       let idx = 1;
-      RAW_BUILTIN_DATA.forEach(([book, lesson, topic, itemsStr]) => {
-        // 以逗號切割,但單字本身可能含逗號(例如 "Oh, dear!|糟糕了！|0"),
-        // 所以沒有 "|" 的片段只是單字的前半段,要接到下一個片段前面
-        const items = [];
-        let pending = "";
-        itemsStr.split(",").forEach(piece => {
-          const joined = pending ? pending + "," + piece : piece;
-          if (joined.includes("|")) {
-            items.push(joined);
-            pending = "";
-          } else {
-            pending = joined;
-          }
-        });
-        items.forEach(entry => {
-          const [en, zh, req] = entry.split("|");
+      RAW_BUILTIN_DATA.forEach(([book, lesson, topic, items]) => {
+        items.forEach(([en, zh]) => {
           list.push({
             id: `W-${idx++}`,
-            book: book.trim(),
-            lesson: lesson.trim(),
-            topic: topic.trim(),
-            en: en.trim(),
-            zh: zh.trim(),
-            required: req === "1"
+            book,
+            lesson,
+            topic,
+            en,
+            zh
           });
         });
       });
@@ -746,13 +951,12 @@
     // =========================================================================
     // 2. APPLICATION STATE & STORAGE
     // =========================================================================
-    const STORAGE_KEY_CUSTOM_BANK = "whack_vocab_custom_bank_v2";
+    const STORAGE_KEY_CUSTOM_BANK = "whack_vocab_custom_bank_v3";
 
     let vocabBank = [...DEFAULT_VOCAB_BANK];
-    let activeSourceName = "Built-in Gloria English 1 & 2";
+    let activeSourceName = "Built-in Word Bank";
     let selectedBook = "ALL";
     let selectedLessons = new Set();
-    let wordTypeFilter = "all"; // 'all' | 'required'
     let soundEnabled = true;
 
     // Gameplay Runtime State
@@ -937,7 +1141,7 @@
 
       tbody.innerHTML = "";
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 font-bold">No matching words found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 font-bold">No matching words found.</td></tr>`;
         return;
       }
 
@@ -953,7 +1157,6 @@
           </td>
           <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(w.en)}</td>
           <td class="py-2 px-3 font-zh text-amber-900">${escapeHtml(w.zh)}</td>
-          <td class="py-2 px-2 text-center">${w.required ? "⭐" : "—"}</td>
           <td class="py-2 px-3 text-right whitespace-nowrap space-x-1">
             <button type="button" onclick="startEditWord('${escapeHtml(w.id)}')"
               class="bg-sky-100 hover:bg-sky-200 text-sky-800 px-2 py-1 rounded-lg text-xs font-bold">
@@ -970,7 +1173,7 @@
 
       if (filtered.length > 300) {
         const moreTr = document.createElement("tr");
-        moreTr.innerHTML = `<td colspan="5" class="py-2 text-center text-xs text-slate-400 bg-slate-50">Showing first 300 of ${filtered.length} words. Use Search or Book filter to narrow down.</td>`;
+        moreTr.innerHTML = `<td colspan="4" class="py-2 text-center text-xs text-slate-400 bg-slate-50">Showing first 300 of ${filtered.length} words. Use Search or Book filter to narrow down.</td>`;
         tbody.appendChild(moreTr);
       }
     }
@@ -990,7 +1193,6 @@
       const lesson = document.getElementById("inputLesson").value.trim() || "Lesson 1";
       const en = document.getElementById("inputEnglish").value.trim();
       const zh = document.getElementById("inputChinese").value.trim();
-      const required = document.getElementById("inputRequired").checked;
 
       if (!en || !zh) {
         showBankToast("⚠️ Please enter both the English word and Chinese meaning.", false);
@@ -1000,7 +1202,7 @@
       if (editId) {
         const idx = vocabBank.findIndex(w => w.id === editId);
         if (idx !== -1) {
-          vocabBank[idx] = { ...vocabBank[idx], book, lesson, en, zh, required };
+          vocabBank[idx] = { ...vocabBank[idx], book, lesson, en, zh };
           showBankToast(`✅ Updated "${en}" (${zh})!`, true);
         }
         cancelEditWord();
@@ -1011,8 +1213,7 @@
           lesson,
           topic: "",
           en,
-          zh,
-          required
+          zh
         };
         vocabBank.unshift(newWord);
         document.getElementById("inputEnglish").value = "";
@@ -1033,7 +1234,6 @@
       document.getElementById("inputLesson").value = w.lesson;
       document.getElementById("inputEnglish").value = w.en;
       document.getElementById("inputChinese").value = w.zh;
-      document.getElementById("inputRequired").checked = !!w.required;
 
       document.getElementById("formModeTitle").textContent = `✏️ Editing: ${w.en}`;
       document.getElementById("btnSaveWord").textContent = "Update";
@@ -1089,16 +1289,12 @@
         let lesson = defaultLesson;
         let en = "";
         let zh = "";
-        let required = true;
 
         if (parts.length >= 4) {
           book = parts[0] || defaultBook;
           lesson = parts[1] || defaultLesson;
           en = parts[2] || "";
           zh = parts[3] || "";
-          if (parts[4] !== undefined && parts[4] !== "") {
-            required = ["yes", "true", "1", "*", "y", "必背"].includes(parts[4].toLowerCase());
-          }
         } else if (parts.length === 3) {
           lesson = parts[0] || defaultLesson;
           en = parts[1] || "";
@@ -1115,8 +1311,7 @@
             lesson,
             topic: "",
             en,
-            zh,
-            required
+            zh
           });
         }
       });
@@ -1144,7 +1339,7 @@
       if (!box) return;
       // Compact pipe-delimited format so it's easy to copy/paste in LINE or Keep
       const compactLines = vocabBank.map(
-        w => `${w.book}|${w.lesson}|${w.en}|${w.zh}|${w.required ? 1 : 0}`
+        w => `${w.book}|${w.lesson}|${w.en}|${w.zh}`
       );
       box.value = compactLines.join("\n");
     }
@@ -1185,8 +1380,7 @@
             lesson: parts[1] || "Lesson 1",
             topic: "",
             en: parts[2],
-            zh: parts[3],
-            required: parts[4] === "1" || (parts[4] || "").toLowerCase() === "yes"
+            zh: parts[3]
           });
         }
       });
@@ -1209,12 +1403,12 @@
         localStorage.removeItem(STORAGE_KEY_CUSTOM_BANK);
       } catch (e) {}
       vocabBank = [...DEFAULT_VOCAB_BANK];
-      activeSourceName = "Built-in Gloria English 1 & 2";
+      activeSourceName = "Built-in Word Bank";
       populateModalBookFilter();
       refreshBankUI("Built-in Bank");
       renderWordBankTable();
       updateTransferExportBox();
-      showBankToast("Restored built-in 560-word bank.", true);
+      showBankToast(`Restored built-in word bank (${DEFAULT_VOCAB_BANK.length} words).`, true);
     }
 
     // =========================================================================
@@ -1335,27 +1529,8 @@
       updateSelectedPoolCount();
     }
 
-    function setWordTypeFilter(mode) {
-      wordTypeFilter = mode;
-      const btnAll = document.getElementById("filterAllWords");
-      const btnReq = document.getElementById("filterRequiredWords");
-
-      if (mode === "all") {
-        btnAll.className = "py-2.5 px-3 rounded-2xl font-bold text-sm border-2 transition-all bg-amber-400 border-amber-600 text-amber-950 shadow-sm";
-        btnReq.className = "py-2.5 px-3 rounded-2xl font-bold text-sm border-2 transition-all bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100";
-      } else {
-        btnReq.className = "py-2.5 px-3 rounded-2xl font-bold text-sm border-2 transition-all bg-amber-400 border-amber-600 text-amber-950 shadow-sm";
-        btnAll.className = "py-2.5 px-3 rounded-2xl font-bold text-sm border-2 transition-all bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100";
-      }
-      updateSelectedPoolCount();
-    }
-
     function computeFilteredPool() {
-      return getBookFilteredWords().filter(w => {
-        if (!selectedLessons.has(w.lesson)) return false;
-        if (wordTypeFilter === "required" && !w.required) return false;
-        return true;
-      });
+      return getBookFilteredWords().filter(w => selectedLessons.has(w.lesson));
     }
 
     function updateSelectedPoolCount() {
